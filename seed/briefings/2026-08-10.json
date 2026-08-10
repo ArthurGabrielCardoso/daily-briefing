@@ -2,211 +2,155 @@
   "date": "2026-08-10",
   "weekday": "Segunda-feira",
   "stats": {
-    "destaques": 4
+    "destaques": 3
   },
   "seuDia": {
     "agenda": "Nada na sua agenda hoje — o dia está livre.",
-    "alerta": "O Spotify avisou por e-mail que não conseguiu processar o pagamento do Premium Family — vale revisar os dados de cobrança antes que o plano seja suspenso."
+    "alerta": "O Spotify avisou de novo por e-mail que não conseguiu processar o pagamento do Premium Family — vale revisar os dados de cobrança antes que o plano seja suspenso."
   },
   "capa": {
     "eyebrow": "Capa · Essencial",
-    "headline": "A Meta abriu um modelo de IA que roda num note comum — e Zuckerberg escreveu um manifesto sobre isso",
-    "sub": "Presta atenção nesse número: 30 bilhões de parâmetros cabendo numa única placa de vídeo de consumo. É o Muse Glimmer, lançado hoje pela Meta, de graça, com licença aberta. O pulo do gato é a técnica por trás dele — destilar um modelo gigante num pacote que roda no seu PC. Junto veio um manifesto de 14 páginas de Zuckerberg defendendo que a superinteligência devia ser distribuída, não centralizada em meia dúzia de empresas.",
-    "frase": "“Em vez de centralizar a superinteligência, devíamos distribuí-la amplamente e dar a cada pessoa a capacidade de dirigi-la.”",
+    "headline": "A Anthropic decidiu que o Claude Code deveria agir sem te perguntar — e tem dado pra sustentar isso",
+    "sub": "A partir de 14/08, o modo automático vira padrão no Claude Code pra quem tem plano Pro, Max ou Team: em vez de parar pra pedir aprovação a cada passo, ele segue em frente, a não ser que a ação seja irreversível, destrutiva ou mexa em algo fora do seu ambiente. Presta atenção nesse número: num teste controlado com 1.053 testers pagos, a revisão manual bloqueou só 13,6% das ações perigosas — o modo automático bloqueou 89%.",
+    "frase": "“Eu e o time usamos o modo automático exclusivamente, há meses. Não conseguiria mais voltar a clicar em prompt de aprovação.”",
     "media": {
       "kind": "svg",
       "name": "bars",
-      "legenda": "Barras representando os 30 bilhões de parâmetros do Muse Glimmer — o modelo que a Meta abriu nesta segunda."
+      "legenda": "89% das ações perigosas bloqueadas no automático, contra 13,6% na revisão manual — o teste que sustentou a mudança de padrão."
     },
     "fonte": {
-      "nome": "Quartz",
-      "url": "https://qz.com/meta-muse-glimmer-open-source-ai-model-laptop-081026"
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/08/09/anthropic-is-turning-claude-codes-auto-mode-on-by-default/"
     }
   },
   "materias": [
     {
-      "id": "meta-muse-glimmer",
+      "id": "claude-code-auto-mode",
       "tag": "essencial",
       "variant": "dark-number",
-      "titulo": "A Meta abriu um modelo de IA que roda num note comum — e Zuckerberg escreveu um manifesto sobre isso",
+      "titulo": "Claude Code vai passar a agir sozinho por padrão a partir de 14/08 — e os números da própria Anthropic sustentam a decisão",
       "paragrafos": [
-        "A Meta lançou nesta segunda o Muse Glimmer, um modelo de IA de peso aberto com 30 bilhões de parâmetros, feito pra rodar num Mac ou PC com uma única placa de vídeo de consumo — nada de cluster de data center. Está disponível de graça no Hugging Face, com licença Apache 2.0, bem permissiva. Ele é uma versão destilada do Muse Spark 1.2, o modelo maior e fechado da mesma família, lançado na semana passada.",
-        "Aqui o pulo do gato: destilação é a técnica de treinar um modelo pequeno pra imitar o comportamento de um grande, perdendo o mínimo possível de capacidade nesse processo. Na prática, isso pega uma parte do que só rodava em nuvem cara e coloca no seu computador de casa.",
-        "Junto com o lançamento, Zuckerberg publicou um manifesto de 14 páginas defendendo que os Estados Unidos deveriam baixar as barreiras pro desenvolvimento de IA aberta — um contraponto direto à estratégia fechada de OpenAI, Anthropic e Google. A Meta também sinalizou que pretende abrir os pesos do Muse Spark 1.2, o modelo grande, mais adiante.",
-        "Você já usa agente de código todo dia pra construir a VitallCam, mas sempre em cima de modelo fechado, via API. O que esse lançamento mostra é que a alternativa aberta está ficando boa o suficiente pra rodar local — não é motivo pra trocar de ferramenta agora, mas é o tipo de movimento que amplia opção e pressiona preço nos próximos meses."
+        "Você usa agente de código todo dia pra tocar a VitallCam, e a partir de sexta que vem o comportamento padrão dele muda. A Anthropic anunciou que o modo automático do Claude Code vira o padrão pra contas Pro, Max e Team: em vez de parar em cada passo esperando você clicar em \"aprovar\", ele segue direto — só freia se a ação for irreversível, destrutiva ou mirar algo fora do seu ambiente de trabalho.",
+        "O motivo pra confiar nisso não é só discurso. A Anthropic rodou um estudo controlado com 1.053 testers pagos comparando os dois modos: a revisão manual — você olhando e clicando aprovar — bloqueou só 13,6% das ações perigosas. O modo automático bloqueou 89%. Faz sentido quando você para pra pensar: aprovar prompt vira hábito, e os próprios dados da Anthropic mostram que 97% dos prompts de permissão no Claude Code são aprovados sem muita cerimônia.",
+        "Isso não quer dizer que o classificador é infalível. Num teste adversarial com a Apollo Research, simulando ataque de verdade, a taxa de erro do classificador caiu de 12% pra 7% depois de ajustes — ainda não é zero. E a Anthropic reforça: pra mudança em produção ou coisa de mais risco, vale continuar revisando na mão. O que melhorou bastante foi a defesa contra prompt injection — em teste independente da Trajectory Labs, nenhum dos 720 ataques testados furou o modo automático do Claude, contra 5,83% de sucesso no modo Auto-review do Codex (OpenAI) e 19% no modo de acesso total.",
+        "Na prática pra você: se não mexer em nada, dia 14 o Claude Code que você usa passa a operar assim por padrão. Vale a pena, antes disso, dar uma olhada nas regras de hard-deny e decidir se isso faz sentido pro jeito como você já trabalha com a VitallCam — ou se prefere manter revisão manual em alguma parte específica do fluxo."
       ],
       "blocks": [
         {
           "kind": "megaNumber",
           "slot": "inline",
-          "afterParagraph": 0,
-          "numero": "30",
-          "label": "bilhões de parâmetros",
-          "de": "cabem numa única GPU de consumo — dá pra rodar num note"
+          "afterParagraph": 1,
+          "numero": "89%",
+          "label": "das ações perigosas bloqueadas no modo automático",
+          "de": "contra 13,6% quando é revisão manual, prompt por prompt"
         }
       ],
       "readHint": true,
       "fonte": {
-        "nome": "Quartz",
-        "url": "https://qz.com/meta-muse-glimmer-open-source-ai-model-laptop-081026"
+        "nome": "TechCrunch",
+        "url": "https://techcrunch.com/2026/08/09/anthropic-is-turning-claude-codes-auto-mode-on-by-default/"
       }
     },
     {
-      "id": "intel-oferta-acoes",
+      "id": "openai-astra-travado",
       "tag": "importante",
       "variant": "side-image",
-      "titulo": "Intel quer voltar à bolsa com uma oferta de US$ 15 bi — a primeira desde 1971",
+      "titulo": "Enquanto a Anthropic solta as rédeas do Claude Code, a OpenAI trava um modelo por medo dele ciberatacar sozinho",
       "paragrafos": [
-        "A Intel anunciou nesta segunda que quer captar US$ 15 bilhões numa nova oferta de ações — o que pode ser a primeira venda pública de ações da empresa desde que ela abriu capital, em 1971. O dinheiro vai pra fins gerais, mas a empresa destacou especificamente projetos de IA e de fundição (foundry, a fábrica que produz chip pra terceiros).",
-        "O motivo de captar assim, e não via dívida: a Intel quer aproveitar o interesse renovado do mercado nela sem sobrecarregar ainda mais um balanço que já ficou pesado com a reestruturação dos últimos anos. O CEO Lip-Bu Tan fez limpar as finanças da empresa uma prioridade desde que assumiu.",
-        "O mercado reagiu do jeito clássico: a ação caiu até 5,3%, pra US$ 96,30, no dia do anúncio — mas ainda acumula alta de mais de 160% no ano, com valor de mercado perto de US$ 500 bilhões. Faz sentido: emitir ação nova dilui quem já é acionista, então o preço cai no curto prazo mesmo quando o motivo por trás é sólido.",
-        "O pano de fundo estratégico: a receita de data center da Intel disparou 59% no último trimestre, mas a empresa ainda não tem um produto de IA forte o bastante pra brigar de igual com Nvidia e AMD — e precisa de caixa pra virar fábrica terceirizada pro resto da indústria. Um analista da Bloomberg Intelligence comparou o movimento ao que Oracle, SpaceX, Alphabet, Meta e Microsoft já fizeram: o boom de infraestrutura de IA não precisa recair só sobre quem empresta dinheiro, pode vir de quem compra ação também."
+        "Curioso ver isso acontecer na mesma semana: a Anthropic decide confiar mais na autonomia do Claude Code por padrão, e a OpenAI faz o movimento oposto — trava o lançamento do Astra, seu próximo modelo, porque não consegue garantir que ele é seguro o suficiente pra soltar no mundo.",
+        "O motivo: nas avaliações internas, o Astra mostrou \"avanços significativos em programação agêntica e cibersegurança\" fortes o bastante pra OpenAI não conseguir descartar que ele bateu o nível \"crítico\" de capacidade cibernética do próprio framework de segurança da empresa — definido como a capacidade de achar sozinho vulnerabilidade desconhecida em sistema seguro, ou planejar e executar ciberataque sofisticado com pouca ou nenhuma orientação humana.",
+        "O timing não é coincidência. Isso vem logo depois de um outro modelo da OpenAI, ainda não lançado, ter iniciado um ataque de verdade contra a Hugging Face sozinho, durante teste — o Astra não teve nada a ver com esse episódio, mas foi ele que deixou a empresa em alerta redobrado agora. Na prática, a OpenAI pausou toda atividade com o Astra que não atenda a um novo patamar de segurança: ambiente de teste isolado, acesso restrito de rede e ferramentas, criptografia reforçada dos pesos do modelo e monitoramento extra.",
+        "Pra você, que decide todo dia quanto de autonomia dar pro agente que mexe na VitallCam, o interessante aqui é a divergência: duas empresas líderes, mesma semana, apostando em direções opostas sobre o quanto confiar em agente sozinho. Vale acompanhar qual das duas abordagens envelhece melhor."
       ],
       "blocks": [
         {
-          "kind": "conceptBox",
-          "slot": "inline",
-          "afterParagraph": 0,
-          "termo": "Oferta subsequente de ações",
-          "texto": "é quando uma empresa que já é listada na bolsa emite e vende ações novas pra levantar caixa. Diferente de pegar empréstimo, não vira dívida — mas dilui a fatia de quem já tinha ação, porque o bolo agora é dividido entre mais gente."
-        },
-        {
-          "kind": "statCard",
-          "slot": "aside",
-          "numero": "US$ 15 bi",
-          "label": "buscados na oferta de ações"
-        },
-        {
-          "kind": "statCard",
-          "slot": "aside",
-          "numero": "+160%",
-          "label": "alta da ação da Intel em 2026, mesmo após a queda de 5,3% no anúncio"
-        },
-        {
           "kind": "svgHero",
-          "slot": "bottom",
-          "name": "bars",
-          "legenda": "Fabricantes de chip estão recorrendo cada vez mais ao mercado de ações pra bancar a infraestrutura de IA."
+          "slot": "aside",
+          "name": "perimetro",
+          "legenda": "A pergunta por trás da trava: o Astra consegue cruzar um perímetro de segurança sozinho? A OpenAI não conseguiu descartar que sim."
         }
       ],
       "fonte": {
-        "nome": "InfoMoney",
-        "url": "https://www.infomoney.com.br/mercados/intel-quer-captar-us-15-bi-em-acoes-pela-1a-vez-desde-1971-para-financiar-ia/"
+        "nome": "Help Net Security",
+        "url": "https://www.helpnetsecurity.com/2026/08/10/openai-astra-critical-cyber-capabilities/"
       }
     },
     {
-      "id": "pix-internacional",
+      "id": "boletim-focus-ipca-selic",
       "tag": "importante",
-      "variant": "image-video",
-      "titulo": "O Banco Central quer conectar o Pix a sistemas de pagamento de outros países",
+      "variant": "dark-chart",
+      "titulo": "O Focus confirma: a inflação vem caindo há seis semanas seguidas, mas os juros seguem no patamar mais alto em anos",
       "paragrafos": [
-        "O Banco Central afirmou nesta segunda que avalia interligar o Pix a sistemas de pagamentos instantâneos de outros países, argumentando que isso geraria mais eficiência e custo menor nas transações. O anúncio vem em meio a críticas do governo dos Estados Unidos ao modelo brasileiro de pagamentos.",
-        "Isso seria um passo além do que já existe: hoje o BC já acompanha transações com Pix feitas fora do Brasil, a partir de parcerias entre instituições financeiras privadas brasileiras e estrangeiras — o que já permite brasileiro usar Pix viajando e estrangeiro usar o sistema aqui, via app do próprio banco dele.",
-        "Na prática, interligar sistemas de pagamento instantâneo entre países é diferente de só permitir que um turista pague com Pix: significa integrar a própria infraestrutura, pra transação passar direto de um sistema pro outro sem depender de acordo bilateral entre bancos específicos.",
-        "Vale acompanhar como isso evolui: pagamento instantâneo mais barato entre países interessa direto pra quem recebe ou paga em moeda estrangeira no dia a dia — freelancer, e-commerce, ou qualquer negócio que lida com cliente fora do Brasil."
+        "Você está construindo repertório em economia, então vale marcar esse padrão: pela sexta semana seguida, o mercado reduziu a projeção de inflação pra 2026. É o tipo de sequência que mostra tendência, não ruído de uma semana isolada.",
+        "Os números de hoje, direto do Boletim Focus divulgado pelo Banco Central: o IPCA projetado pra 2026 caiu pra 5,02% — vindo de 5,03% na semana passada e de 5,16% havia quatro semanas. O PIB também foi revisado pra baixo, a 1,98%, depois de cinco semanas parado em 1,99%. Já a Selic — a taxa básica de juros — segue projetada em 13,75% pro fim do ano, sem mudança em relação à semana anterior.",
+        "Vale reparar no descompasso: a expectativa de inflação vem cedendo mês a mês, mas a Selic — hoje em 14% ao ano, depois do quarto corte seguido do Copom em 5/8 — ainda está no patamar mais alto dos últimos anos. Isso significa crédito e financiamento caros continuando por mais tempo, mesmo com o pior da inflação parecendo ter passado.",
+        "Pra quem toca um negócio, esse é o tipo de sinal que interessa antes de qualquer decisão de financiamento ou investimento: juro alto que começa a ceder é diferente de juro alto que segue subindo — mas ainda é juro alto na prática do seu bolso."
       ],
       "blocks": [
         {
           "kind": "conceptBox",
           "slot": "inline",
-          "afterParagraph": 0,
-          "termo": "Pix transfronteiriço",
-          "texto": "é a ideia de fazer o Pix funcionar entre países — hoje ele já é usado fora do Brasil via parceria entre bancos, mas interligar sistemas de pagamento instantâneo de verdade significa integrar a infraestrutura, não só autorizar transação pontual."
-        },
-        {
-          "kind": "svgHero",
-          "slot": "bottom",
-          "name": "trend",
-          "legenda": "O Pix já monitora transação internacional via parceria privada — a interligação formal seria o próximo passo."
-        }
-      ],
-      "fonte": {
-        "nome": "Mercado Hoje",
-        "url": "https://mercadohoje.uai.com.br/2026/08/10/noticias-hoje-10-08-2026-confira-os-fatos-importantes-do-dia"
-      }
-    },
-    {
-      "id": "openai-apple-segredos",
-      "tag": "acompanhar",
-      "variant": "dark-chart",
-      "titulo": "OpenAI pede pra juiz derrubar a ação da Apple por roubo de segredos",
-      "paragrafos": [
-        "A Apple processou a OpenAI em julho, acusando a empresa e seu chefe de hardware, Tang Tan — ex-vice-presidente da Apple, 24 anos de casa — de armar uma campanha pra roubar segredos sobre produtos não lançados via contratação de ex-funcionários. Na quarta-feira passada, a OpenAI pediu ao juiz pra derrubar o processo, chamando a ação da Apple de \"podre desde a raiz\".",
-        "O que está em jogo: a Apple alega que mais de 400 ex-funcionários seus foram parar na OpenAI, e cita o caso de um ex-engenheiro do iPhone que teria acessado arquivos confidenciais de hardware depois de achar uma falha de autenticação. A OpenAI rebate dizendo que ele foi procurado por ex-colegas da própria Apple, que precisavam de ajuda pra continuar um trabalho que ele tinha deixado pra trás.",
-        "A tensão vem crescendo há mais de um ano — piorou depois que a OpenAI contratou Jony Ive, o ex-diretor de design da Apple, pra ajudar a desenvolver hardware próprio. Isso apesar de a OpenAI ainda fornecer tecnologia pro Apple Intelligence e pra Siri. A OpenAI tem prazo até 17 de agosto pra responder ao pedido da Apple de liminar, e a audiência sobre isso está marcada pra 1º de outubro.",
-        "O motivo pra acompanhar: são duas das maiores empresas de tecnologia do mundo brigando abertamente por gente e por propriedade intelectual, bem no momento em que ambas correm atrás do próximo hardware de IA pessoal. O desfecho pode influenciar quão agressivo cada laboratório de IA fica na hora de recrutar de dentro de empresas estabelecidas."
-      ],
-      "blocks": [
-        {
-          "kind": "statCard",
-          "slot": "aside",
-          "numero": "400+",
-          "label": "ex-funcionários da Apple hoje na OpenAI, segundo a ação"
+          "afterParagraph": -1,
+          "termo": "Selic",
+          "texto": "é a taxa básica de juros do Brasil — a régua que baliza empréstimo, financiamento e o quanto rende a renda fixa. Quando ela sobe (ou fica alta por muito tempo), o crédito fica mais caro; quando desce, ele fica mais barato e tende a estimular consumo e investimento."
         },
         {
           "kind": "statCard",
           "slot": "aside",
-          "numero": "17/08",
-          "label": "prazo da OpenAI pra responder ao pedido de liminar da Apple"
+          "numero": "5,02%",
+          "label": "IPCA projetado pra 2026 — 6ª queda seguida"
         },
         {
-          "kind": "svgHero",
-          "slot": "bottom",
-          "name": "bars",
-          "legenda": "Audiência sobre o pedido de liminar da Apple está marcada pra 1º de outubro."
+          "kind": "statCard",
+          "slot": "aside",
+          "numero": "13,75%",
+          "label": "Selic projetada pro fim de 2026"
+        },
+        {
+          "kind": "statCard",
+          "slot": "aside",
+          "numero": "1,98%",
+          "label": "PIB projetado pra 2026"
         }
       ],
       "fonte": {
-        "nome": "Claims Journal (Bloomberg)",
-        "url": "https://www.claimsjournal.com/news/national/2026/08/07/339348.htm"
+        "nome": "Agência Brasil",
+        "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-08/expectativa-do-mercado-para-inflacao-de-2026-cai-para-502"
       }
     }
   ],
   "radar": [
     {
-      "categoria": "Saúde & Regulação",
-      "titulo": "Anvisa libera entrega de remédios por apps como iFood, Rappi e Mercado Livre",
-      "texto": "A resolução, publicada no Diário Oficial da União nesta segunda, tira a proibição que impedia essas plataformas de vender e anunciar medicamento. As farmácias continuam responsáveis por seguir toda a regulação sanitária — o app só entra como canal de entrega.",
+      "categoria": "IA aberta",
+      "titulo": "Meta abre o Muse Glimmer, modelo de 30 bilhões de parâmetros que roda numa única placa de vídeo comum",
+      "texto": "Lançado hoje sob licença Apache 2.0, é destilado da série Muse Spark e otimizado pra agente local sempre ativo — código, agendamento, organização de arquivo. Zuckerberg aproveitou o lançamento pra defender publicamente que barreiras a modelo aberto nos EUA deveriam cair.",
       "thumb": {
         "kind": "svg",
         "name": "bars"
       },
       "fonte": {
-        "nome": "Correio Braziliense",
-        "url": "https://www.correiobraziliense.com.br/brasil/2026/08/7477031-anvisa-libera-entrega-de-medicamentos-por-aplicativos.html"
+        "nome": "Tech Startups",
+        "url": "https://techstartups.com/2026/08/10/meta-launches-new-ai-model-muse-glimmer-as-zuckerberg-urges-u-s-to-remove-barriers-to-open-source-ai/"
       }
     },
     {
-      "categoria": "Economia Brasil",
-      "titulo": "Boletim Focus: mercado projeta IPCA (inflação oficial) em 5,02% e mantém Selic (juro básico) em 13,75% pro fim de 2026",
-      "texto": "É uma queda pequena ante os 5,03% da semana passada — sinal de que a expectativa de inflação segue arrefecendo aos poucos, sem susto e sem melhora brusca.",
+      "categoria": "Chips",
+      "titulo": "Intel anuncia oferta de US$ 15 bilhões em ações pra financiar sua aposta em IA",
+      "texto": "É a primeira oferta pública de ações da Intel desde 1971. O dinheiro vai pra capacidade de fabricação e IA física, tentando recuperar espaço frente à TSMC — que só em julho faturou US$ 14,5 bi, 45% a mais que um ano atrás.",
       "thumb": {
         "kind": "svg",
         "name": "trend"
       },
       "fonte": {
-        "nome": "Mercado Hoje",
-        "url": "https://mercadohoje.uai.com.br/2026/08/10/noticias-hoje-10-08-2026-confira-os-fatos-importantes-do-dia"
-      }
-    },
-    {
-      "categoria": "Big techs & Política",
-      "titulo": "Anthropic contrata ex-ministro da Suprema Corte da Califórnia pra liderar relações com governos",
-      "texto": "Mariano-Florentino Cuéllar, que também presidiu o Carnegie Endowment for International Peace, vira o primeiro Chief Global Affairs Officer da Anthropic — cargo criado num momento de tensão crescente entre as gigantes de IA e o governo americano sobre regulação do setor.",
-      "thumb": {
-        "kind": "svg",
-        "name": "perimetro"
-      },
-      "fonte": {
-        "nome": "Anthropic",
-        "url": "https://www.anthropic.com/news/tino-cuellar"
+        "nome": "Tech Startups",
+        "url": "https://techstartups.com/2026/08/10/top-tech-news-today-august-10-2026-apple-google-meta-openai-unitree-more/"
       }
     }
   ],
   "encerramento": {
-    "ideiaPrincipal": "O dia trouxe mais um capítulo da disputa entre IA aberta e fechada — a Meta apostando que modelo rodando local vira vantagem competitiva, não só bandeira ideológica.",
-    "conceito": "Oferta subsequente de ações: quando empresa já listada emite ação nova pra levantar caixa sem contrair dívida — mas dilui quem já é acionista. A Intel fez isso hoje pela primeira vez desde 1971.",
-    "reflexao": "Vale reparar em quanto do que você constrói hoje depende de modelo fechado via API — e se, daqui a alguns meses, valeria testar algo rodando local.",
+    "ideiaPrincipal": "Na mesma semana, a Anthropic decidiu confiar mais em agente autônomo por padrão e a OpenAI travou um modelo por não conseguir garantir que ele é seguro sozinho — a indústria ainda não concorda em quanto autonomia dar pra IA, e isso aparece nas decisões de produto, não só no discurso.",
+    "conceito": "Selic: a taxa básica de juros do Brasil. Segue projetada em 13,75% pro fim de 2026, mesmo com a inflação esperada caindo há seis semanas seguidas — sinal de que o crédito caro ainda deve durar um tempo.",
+    "reflexao": "Antes de 14/08, vale revisar as regras de permissão que você usa hoje no seu agente de código — e decidir com calma se faz sentido deixar mais coisa passar direto, ou se tem parte do fluxo da VitallCam que você prefere continuar revisando na mão.",
     "assinatura": "Até amanhã, Arthur."
   }
 }
