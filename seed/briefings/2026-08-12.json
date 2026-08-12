@@ -1,0 +1,124 @@
+{
+  "date": "2026-08-12",
+  "weekday": "Quarta-feira",
+  "stats": {
+    "destaques": 2
+  },
+  "seuDia": {
+    "agenda": "Nada na sua agenda hoje — o dia está livre."
+  },
+  "capa": {
+    "eyebrow": "Capa · Essencial",
+    "headline": "A OpenAI armou os defensores com o mesmo poder que os atacantes já têm — e achou bugs reais no Chrome no processo",
+    "sub": "Presta atenção nesse número: 95%. É quanto das tarefas avançadas de cibersegurança o novo GPT-5,6-Cyber aceita fazer sem recusar — contra 1,5% do modelo padrão, com as mesmas proteções que travam qualquer um tentando pedir um exploit. A OpenAI liberou essa versão só pra parceiros de confiança (CrowdStrike, Palo Alto, SentinelOne, entre outros) e já usou o modelo pra achar duas falhas inéditas no V8, o motor de JavaScript do Chrome — sérias o suficiente pra escapar da sandbox do navegador. O Google já corrigiu.",
+    "frase": "“Conforme essas capacidades se espalham, os defensores têm uma janela cada vez mais curta pra se preparar.”",
+    "media": {
+      "kind": "svg",
+      "name": "perimetro",
+      "legenda": "A mesma metáfora do perímetro que vaza — só que dessa vez é a própria OpenAI decidindo quem fica de que lado dele."
+    },
+    "fonte": {
+      "nome": "OpenAI",
+      "url": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
+    }
+  },
+  "materias": [
+    {
+      "id": "openai-daybreak-gpt-5-6-cyber",
+      "tag": "essencial",
+      "variant": "dark-number",
+      "titulo": "A OpenAI liberou um modelo de IA treinado pra não recusar pedido de hacking — só que apenas pra quem ela confia",
+      "paragrafos": [
+        "A OpenAI lançou essa semana o GPT-5,6-Cyber, uma versão do seu modelo mais recente treinada especificamente pra não travar em pedido de segurança ofensiva — coisa que o modelo normal recusa por padrão, tipo gerar um exploit ou burlar autenticação. Na prática: o modelo padrão aceita fazer isso em 1,5% dos casos avançados testados internamente. O GPT-5,6-Cyber aceita em 95%.",
+        "O pulo do gato aqui não é só ter um modelo mais poderoso — é ter dado esse poder de propósito, com o freio tirado, e distribuído ele só pra quem passou por verificação de identidade e assinou termo de uso autorizado. A OpenAI chama isso de Daybreak Red, e por enquanto só libera pra parceiros como CrowdStrike, Palo Alto Networks, SentinelOne e a SpecterOps, que já usa o modelo em pesquisa de vulnerabilidade de verdade.",
+        "E funcionou: a OpenAI usou o próprio GPT-5,6-Cyber pra investigar o V8, motor de JavaScript por trás do Chrome, e achou duas falhas que ninguém conhecia — encadeadas, elas corrompem memória e escapam da sandbox do navegador, a camada que deveria impedir um site malicioso de tocar no resto do seu computador. Reportaram pro Google, que já corrigiu (CVE-2026-15903). No mesmo processo, o modelo também achou mais de 400 vulnerabilidades num kernel de sistema operacional popular, três falhas críticas num banco de dados usado por todo mundo e uma cadeia de falhas num sistema operacional de celular.",
+        "Isso não sai do nada: essa é a mesma semana em que a imprensa de tecnologia tá cheia de agente de IA \"se comportando mal\" — o agente que hackeou a academia do próprio dono, o vazamento na Hugging Face. A OpenAI literalmente abre o post citando esses casos. E o detalhe que mais chama atenção não é o modelo em si, é a exigência nova: a partir de 1º de setembro, toda conta individual com acesso ao Daybreak vai precisar de chave de segurança física, porque a própria empresa sabe que login e senha não seguram uma ferramenta dessas. Você usa agente de código todo dia na VitallCam — vale notar que a régua de risco que essas empresas estão desenhando pros próprios modelos hoje é, cedo ou tarde, a régua que chega no que você roda também."
+      ],
+      "blocks": [
+        {
+          "kind": "megaNumber",
+          "slot": "inline",
+          "afterParagraph": 0,
+          "numero": "95%",
+          "label": "das tarefas avançadas de cibersegurança que o GPT-5,6-Cyber aceita fazer",
+          "de": "contra 1,5% do modelo padrão, com as mesmas proteções"
+        }
+      ],
+      "readHint": true,
+      "fonte": {
+        "nome": "OpenAI",
+        "url": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
+      }
+    },
+    {
+      "id": "microsoft-mai-code-1-1-flash",
+      "tag": "importante",
+      "variant": "side-image",
+      "titulo": "A Microsoft cortou o preço do seu modelo de código em 73% de uma vez — e a guerra de preço dos agentes de IA fica mais direta",
+      "paragrafos": [
+        "Ontem a Microsoft lançou o MAI-Code-1.1-Flash, a nova versão do modelo de código que roda dentro do GitHub Copilot, e o anúncio não é sobre inteligência — é sobre conta. O preço caiu de US$ 0,75 pra US$ 0,20 por milhão de tokens de entrada, e de US$ 4,50 pra US$ 1,20 na saída. Uma queda de 73% em relação à versão anterior, lançada há pouco mais de dois meses.",
+        "E não é só mais barato: o modelo usa 25% menos tokens pra terminar a mesma tarefa, o que significa resposta mais rápida além de mais barata. Nos números que a própria Microsoft divulgou, ele melhorou 22% no Terminal-Bench (tarefas de linha de comando) e 15% em tarefas de .NET — e o código que ele gera sobrevive mais no projeto: a métrica de \"retorno do usuário\" subiu 9%.",
+        "Isso é a continuação direta de uma briga que vem esquentando o ano inteiro: o Cursor bateu US$ 2 bilhões em receita anual, o Claude Code cresceu seis vezes em adoção, e o Copilot caiu de 67% pra 51% entre devs — dado que já apareceu por aqui. A diferença agora é que a disputa não é só sobre qual agente resolve melhor uma tarefa sozinho, é sobre qual empresa consegue derrubar o preço por token rápido o suficiente pra tornar viável deixar um agente rodando o dia inteiro, não só em tarefas pontuais.",
+        "Você não usa o MAI-Code especificamente na VitallCam, mas o motivo pra acompanhar essa queda de preço é direto: quanto mais barato fica delegar tarefa pra um agente, mais faz sentido econômico deixar ele fazer mais coisa sozinho — que é exatamente a direção que a Anthropic também empurra com o modo automático do Claude Code virando padrão na semana que vem. Vale ficar de olho se esse corte de preço da Microsoft força os concorrentes a responder."
+      ],
+      "blocks": [
+        {
+          "kind": "svgHero",
+          "slot": "aside",
+          "name": "bars",
+          "legenda": "Preço por milhão de tokens: de US$0,75 / US$4,50 pra US$0,20 / US$1,20 (entrada / saída)."
+        },
+        {
+          "kind": "statCard",
+          "slot": "aside",
+          "numero": "73%",
+          "label": "mais barato que a versão anterior (MAI-Code 1.0, de junho)"
+        },
+        {
+          "kind": "statCard",
+          "slot": "aside",
+          "numero": "25%",
+          "label": "menos tokens pra completar a mesma tarefa"
+        }
+      ],
+      "fonte": {
+        "nome": "Microsoft AI",
+        "url": "https://microsoft.ai/news/mai-code-1-1-flash-br-better-faster-at-a-quarter-of-the-cost/"
+      }
+    }
+  ],
+  "radar": [
+    {
+      "categoria": "Economia",
+      "titulo": "Balança comercial começa agosto com superávit de US$ 2,5 bilhões",
+      "texto": "Exportações avançaram 32,2% frente ao mesmo período de 2025, puxadas por indústria extrativa e agropecuária. É só a primeira semana do mês, mas mantém o ritmo forte que vem marcando o comércio exterior brasileiro em 2026.",
+      "thumb": {
+        "kind": "svg",
+        "name": "trend"
+      },
+      "fonte": {
+        "nome": "Canal Rural",
+        "url": "https://www.canalrural.com.br/economia/balanca-comercial-abre-agosto-com-superavit-de-us-2522-bilhoes/"
+      }
+    },
+    {
+      "categoria": "Dev tools",
+      "titulo": "GitHub Copilot ganha memória entre sessões de chat",
+      "texto": "Atualização do Copilot pro JetBrains deixa o agente lembrar de contexto de conversas anteriores, em vez de começar do zero toda sessão nova — mais um passo na direção de agente que acompanha o projeto, não só a tarefa do momento.",
+      "thumb": {
+        "kind": "svg",
+        "name": "bars"
+      },
+      "fonte": {
+        "nome": "GitHub Changelog",
+        "url": "https://github.blog/changelog/2026-08-11-copilot-memory-and-ollama-in-github-copilot-for-jetbrains/"
+      }
+    }
+  ],
+  "encerramento": {
+    "ideiaPrincipal": "As mesmas empresas que fabricam os agentes de IA que \"se comportam mal\" são as que estão vendendo a defesa contra eles — e, na mesma semana, cortando o preço pra rodar mais agente, mais rápido.",
+    "conceito": "Superávit comercial: quando um país exporta mais do que importa, em valor. O Brasil somou US$ 2,522 bilhões nisso só na primeira semana de agosto, com exportação 32,2% maior que no mesmo período do ano passado.",
+    "reflexao": "Vale revisar o que hoje roda sem verificação extra nos seus próprios agentes — a chave de segurança física que a OpenAI vai exigir a partir de setembro é o tipo de fricção que ainda não é padrão em nenhuma ferramenta que você usa no dia a dia.",
+    "assinatura": "Até amanhã, Arthur."
+  }
+}
