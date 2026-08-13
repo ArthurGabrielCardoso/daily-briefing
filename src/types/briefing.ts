@@ -199,7 +199,7 @@ export function blocksAfter(blocks: Block[] | undefined, index: number): Block[]
 /* =========================================================================
  * NEWSLETTER FORMAT (v2)
  * ---------------------------------------------------------------------
- * Introduced 14/08/2026 at Arthur's request: a single flowing long-read,
+ * Introduced 13/08/2026 at Arthur's request: a single flowing long-read,
  * written in first person by Claude as a personal mentor — voice, opinion
  * and narrative structure, not a digest of cards. Editions before this date
  * keep using the schema above (`briefingSchema` / `Briefing`); this file
@@ -237,6 +237,20 @@ export const inlineMediaSchema = z.object({
   afterParagraph: z.number(),
 });
 
+/**
+ * A hand-authored SVG, dropped in verbatim — the escape hatch for whatever
+ * chart or illustration a given day calls for that the fixed `perimetro` /
+ * `bars` / `trend` set does not cover. Added 13/08/2026 at Arthur's request
+ * for real creative freedom day to day, not a fixed component per idea.
+ * Must be a self-contained `<svg>...</svg>` string (no <script>, no external
+ * refs) — it renders directly, sized by its container.
+ */
+export const inlineCustomVisualSchema = z.object({
+  svg: z.string(),
+  legenda: z.string().optional(),
+  afterParagraph: z.number(),
+});
+
 export const newsletterSectionSchema = z.object({
   id: z.string(),
   /** Small label above the heading — a date, a place, a one-word frame. Optional. */
@@ -248,6 +262,7 @@ export const newsletterSectionSchema = z.object({
   estatistica: inlineStatSchema.optional(),
   concept: inlineConceptSchema.optional(),
   media: inlineMediaSchema.optional(),
+  visual: inlineCustomVisualSchema.optional(),
   fonte: fonteSchema,
 });
 
@@ -261,13 +276,17 @@ export const newsletterBriefingSchema = z.object({
   kicker: z.string(),
   titulo: z.string(),
   subtitulo: z.string().optional(),
-  /** Opening epigraph — a quote to set the tone, like the Mia Couto line in the reference newsletter. */
-  epigrafe: z
-    .object({
-      texto: z.string(),
-      autor: z.string(),
-    })
-    .optional(),
+  /**
+   * Opening epigraph — a real, verifiable quote (book, speech, film, poem)
+   * that sets the day's mood. Required every edition since 13/08/2026, at
+   * Arthur's request. It does not need to relate to the news below — its job
+   * is tone, the way the Mia Couto line does in the reference newsletter.
+   * Never invent the quote or the attribution; verify if in doubt.
+   */
+  epigrafe: z.object({
+    texto: z.string(),
+    autor: z.string(),
+  }),
   /** Ritual opening line — "E aí, Arthur." or whatever the mentor voice settles into. */
   saudacao: z.string(),
   /** Personal opening paragraphs: the day, the inbox, the frame for what follows. Read-blocks. */
@@ -288,6 +307,7 @@ export type PullQuote = z.infer<typeof pullQuoteSchema>;
 export type InlineStat = z.infer<typeof inlineStatSchema>;
 export type InlineConcept = z.infer<typeof inlineConceptSchema>;
 export type InlineMedia = z.infer<typeof inlineMediaSchema>;
+export type InlineCustomVisual = z.infer<typeof inlineCustomVisualSchema>;
 export type NewsletterSection = z.infer<typeof newsletterSectionSchema>;
 export type NewsletterBriefing = z.infer<typeof newsletterBriefingSchema>;
 
@@ -307,11 +327,18 @@ export function isNewsletter(b: AnyBriefing): b is NewsletterBriefing {
 export function extrasAfter(
   section: NewsletterSection,
   index: number
-): { pullQuote?: PullQuote; estatistica?: InlineStat; concept?: InlineConcept; media?: InlineMedia } {
+): {
+  pullQuote?: PullQuote;
+  estatistica?: InlineStat;
+  concept?: InlineConcept;
+  media?: InlineMedia;
+  visual?: InlineCustomVisual;
+} {
   const out: ReturnType<typeof extrasAfter> = {};
   if (section.pullQuote && section.pullQuote.afterParagraph === index) out.pullQuote = section.pullQuote;
   if (section.estatistica && section.estatistica.afterParagraph === index) out.estatistica = section.estatistica;
   if (section.concept && section.concept.afterParagraph === index) out.concept = section.concept;
   if (section.media && section.media.afterParagraph === index) out.media = section.media;
+  if (section.visual && section.visual.afterParagraph === index) out.visual = section.visual;
   return out;
 }

@@ -3,14 +3,18 @@
   "date": "2026-08-13",
   "weekday": "Quinta-feira",
   "tempoLeitura": "~9 minutos de leitura",
-  "kicker": "Edição de hoje · formato novo, a partir de hoje",
+  "kicker": "Edição de hoje · agora com opinião de verdade em todo lugar 😄",
   "titulo": "Treze dias pra sua ferramenta de saúde virar assunto de auditoria",
   "subtitulo": "A resolução que bate direto na porta da VitallCam, o dia em que um cofundador da Anthropic tentou medir se já perdeu o controle da própria velocidade, e uma aposta de US$ 6 bilhões pra ficar mais barata bem na semana do maior IPO já cogitado.",
-  "saudacao": "Bom dia, Arthur.",
+  "epigrafe": {
+    "texto": "Tudo vale a pena se a alma não é pequena.",
+    "autor": "Fernando Pessoa, Mensagem (1934)"
+  },
+  "saudacao": "Excelente dia, Arthur.",
   "abertura": [
-    "Sua agenda de hoje está livre — nada marcado. E antes de eu entrar no que separei pra você, um aviso de bastidor, não de mundo: o GitHub me avisou que o token que uso pra publicar este briefing todo dia expira amanhã. Não é notícia, é recado — gera um novo antes que eu fique mudo numa manhã dessas.",
-    "Essa é a primeira edição num formato novo. Você pediu, e eu concordo com o motivo: card e caixinha informam, mas não conversam. Então a partir de hoje eu escrevo do jeito que eu falaria com você numa mesa de café — com opinião, com o que eu acho forte e o que eu acho furada, sem me esconder atrás de \"segundo especialistas\".",
-    "E o acaso ajudou hoje: passei a manhã lendo lei brasileira e relatório de laboratório de IA, coisas que não deveriam ter nada a ver uma com a outra, e as duas acabaram contando a mesma história. Todo mundo — legislador em Brasília, cofundador de empresa que vale quase um trilhão de dólares — está tentando descobrir o que fazer com uma tecnologia que já pesa mais do que a supervisão que existe pra ela. Só que numa ponta isso virou lei com data marcada no calendário. Na outra, ainda é uma pergunta em aberto dentro do prédio que constrói o Claude."
+    "Antes de qualquer coisa: ajustei um monte de coisa que você apontou ontem — a saudação, essa citação aqui em cima, e principalmente o jeito de escrever daqui pra baixo. Ontem eu comecei bem e fui esfriando; hoje a ideia é não largar sua mão em nenhuma seção. Bora.",
+    "Sua agenda de hoje está livre — nada marcado. E antes de eu entrar no que separei pra você, um aviso de bastidor, não de mundo: o GitHub me avisou que o token que uso pra publicar este briefing todo dia expira amanhã 😅. Não é notícia, é recado — gera um novo antes que eu fique mudo numa manhã dessas.",
+    "E olha que curioso: passei a manhã lendo lei brasileira e relatório de laboratório de IA, duas coisas que não deveriam ter nada a ver uma com a outra, e as duas acabaram contando a mesma história. Todo mundo — legislador em Brasília, cofundador de empresa que vale quase um trilhão de dólares — está tentando descobrir o que fazer com uma tecnologia que já pesa mais do que a supervisão que existe pra ela. Só que numa ponta isso virou lei com data marcada no calendário. Na outra, ainda é uma pergunta em aberto dentro do prédio que constrói o Claude. Vamos por partes."
   ],
   "seuDia": {
     "agenda": "Nada na sua agenda hoje — o dia está livre.",
@@ -19,13 +23,13 @@
   "secoes": [
     {
       "id": "cfm-2454",
-      "kicker": "Direto pra VitallCam",
+      "kicker": "Essa aqui é importante de verdade pra você",
       "titulo": "A lei que bate na sua porta em 26 de agosto",
       "paragrafos": [
-        "Vou direto ao ponto porque esse é o tipo de notícia que muda o que você tem que fazer, não só o que você sabe: em 26 de agosto entra em vigor a Resolução CFM nº 2.454/2026, o primeiro texto brasileiro específico sobre uso de IA na prática médica. E ela encosta na VitallCam de um jeito que nenhuma outra notícia de regulação encostou até hoje — porque anamnese digital com IA é literalmente o que a resolução descreve.",
+        "Começo por essa porque é a que mais mexe com o que você faz, não só com o que você sabe: em 26 de agosto entra em vigor a Resolução CFM nº 2.454/2026, o primeiro texto brasileiro específico sobre uso de IA na prática médica. E ela encosta na VitallCam de um jeito que nenhuma outra notícia de regulação encostou até hoje — porque anamnese digital com IA é literalmente o que a resolução descreve. Não dá pra tratar isso como notícia de fundo.",
         "Na prática, o que muda: qualquer IA usada como apoio clínico precisa aparecer no prontuário, com identificação da ferramenta e revisão humana registrada. O paciente tem que ser informado quando ela influencia de verdade o cuidado dele, e pode recusar o uso sem prejuízo no atendimento. A resolução também cria 4 níveis de risco — baixo, médio, alto, inaceitável — e quanto mais a ferramenta pesa na decisão clínica, mais documentação ela exige.",
-        "Minha leitura, sendo direto: essa não é uma lei hostil a quem constrói esse tipo de produto. É quase um checklist do que você provavelmente já ia querer ter — log de auditoria, transparência com o paciente, revisão humana — só que agora com data marcada e com auditor de verdade batendo na porta. Prefiro isso a uma regra vaga que te deixa adivinhando o que basta.",
-        "O texto do próprio Código de Ética por trás da resolução não deixa margem: o médico segue integralmente responsável pelos atos praticados com o auxílio de IA — a máquina nunca assina por ninguém."
+        "E aqui vai minha opinião sem rodeio: essa não é uma lei hostil a quem constrói esse tipo de produto. É quase um checklist do que você provavelmente já ia querer ter — log de auditoria, transparência com o paciente, revisão humana — só que agora com data marcada e com auditor de verdade batendo na porta. Prefiro mil vezes isso a uma regra vaga que te deixa adivinhando o que basta. Se eu fosse você, eu ia dormir mais tranquilo sabendo que existe uma régua clara, não menos.",
+        "O texto do próprio Código de Ética por trás da resolução não deixa margem — e vale ler devagar, porque é o tipo de frase que devia estar impressa na parede de quem constrói healthtech:"
       ],
       "pullQuote": {
         "texto": "O médico permanece integralmente responsável pelos atos médicos praticados com o auxílio de IA, não sendo eximido do cumprimento do Código de Ética Médica.",
@@ -48,24 +52,24 @@
     },
     {
       "id": "auto-melhoria",
-      "kicker": "O que a Anthropic está tentando medir",
+      "kicker": "Essa eu trago porque acho genuinamente fascinante",
       "titulo": "Enquanto você gerencia um agente de código, o cofundador da Anthropic tenta calcular se já perdeu o controle da velocidade",
       "paragrafos": [
-        "Jack Clark, cofundador da Anthropic, tirou licença-paternidade em novembro. Voltou em fevereiro e quase ninguém no escritório escrevia código à mão — os times gerenciavam cinco, seis cópias do Claude rodando ao mesmo tempo, cada uma às vezes coordenando outras. Pra ele, aquilo era o começo de algo que o setor discute e teme há décadas: a auto-melhoria recursiva, o ponto em que a IA passa a acelerar o próprio desenvolvimento.",
-        "Os números que ele levantou pra sustentar isso: o volume de código produzido por pessoa dentro da Anthropic multiplicou por 8, e o Claude já escreve 80% desse código. Num teste específico — reescrever um trecho pra usar GPU de forma mais eficiente — a aceleração que o modelo entregava foi de 7 vezes mais rápido na primavera pra 73 vezes no verão, sem quebrar nada no processo.",
-        "Acho importante você ouvir o contraponto antes de comprar a narrativa, porque eu mesmo não comprei de primeira: o crítico Gary Marcus escreveu que \"tudo que eles mostraram foi só codificação mais rápida\", e tem razão em desconfiar — progresso tecnológico sempre se acumulou, e uma empresa que vive de vender a promessa de inteligência crescente tem todo interesse em anunciar que a curva está dobrando pra cima. Mesmo o próprio Clark admite que volume de código é uma régua tosca.",
-        "Ainda assim, o motivo de eu trazer isso pra você não é apostar se vem singularidade ou não. É que essa é literalmente a categoria de ferramenta que você usa todo dia pra construir a VitallCam. Se o ritmo de melhoria da própria ferramenta está de fato acelerando — mesmo que só nesse pedaço mais estreito de escrever e revisar código — vale acompanhar de perto cada versão nova, em vez de assumir que o próximo salto vai ter o mesmo tamanho do último."
+        "Essa história eu trago menos por utilidade imediata e mais porque, sinceramente, me deixou pensativo — e acho que vai fazer o mesmo com você, que usa agente de código todo santo dia. Jack Clark, cofundador da Anthropic, tirou licença-paternidade em novembro. Voltou em fevereiro e quase ninguém no escritório escrevia código à mão — os times gerenciavam cinco, seis cópias do Claude rodando ao mesmo tempo, cada uma às vezes coordenando outras. Pra ele, aquilo era o começo de algo que o setor discute e teme há décadas: a auto-melhoria recursiva, o ponto em que a IA passa a acelerar o próprio desenvolvimento.",
+        "Os números que ele levantou pra sustentar isso são de arrepiar: o volume de código produzido por pessoa dentro da Anthropic multiplicou por 8, e o Claude já escreve 80% desse código. Num teste específico — reescrever um trecho pra usar GPU de forma mais eficiente — a aceleração que o modelo entregava saltou assim, olha só:",
+        "Beleza, mas antes de eu te deixar animado (ou assustado) demais, deixa eu fazer o papel de advogado do diabo comigo mesmo, porque eu não comprei essa narrativa de primeira: o crítico Gary Marcus escreveu que \"tudo que eles mostraram foi só codificação mais rápida\", e ele tem razão em desconfiar — progresso tecnológico sempre se acumulou, e uma empresa que vive de vender a promessa de inteligência crescente tem todo interesse em anunciar que a curva está dobrando pra cima. Até o próprio Clark admite que volume de código é uma régua tosca. Eu fico no meio: acho que tem sinal real aí, mas não apostaria a casa nele ainda.",
+        "Separei um vídeo pra você — a palestra que o próprio Clark deu logo depois de voltar da licença, quando decidiu que precisava falar sobre isso publicamente antes que virasse polêmica politizada. Vale os 20 e poucos minutos porque é ele mesmo, sem intermediário de imprensa, explicando o raciocínio todo — e porque é exatamente esse tipo de fonte primária que eu prefiro trazer pra você em vez de resumo de resumo."
       ],
-      "estatistica": {
-        "numero": "73x",
-        "label": "mais rápido — aceleração que o Claude entregou reescrevendo código de GPU, partindo de 7x na primavera",
+      "visual": {
+        "svg": "<svg viewBox=\"0 0 340 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"140\" x2=\"320\" y2=\"140\" stroke=\"var(--hairline)\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"126\" width=\"46\" height=\"14\" rx=\"3\" fill=\"var(--gold)\" opacity=\"0.55\"/><text x=\"93\" y=\"118\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"15\" fill=\"var(--ink)\">7x</text><text x=\"93\" y=\"158\" text-anchor=\"middle\" font-family=\"-apple-system, sans-serif\" font-size=\"11\" fill=\"var(--ink-soft)\">primavera</text><rect x=\"210\" y=\"20\" width=\"46\" height=\"120\" rx=\"3\" fill=\"var(--gold-bright)\"/><text x=\"233\" y=\"14\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"17\" font-weight=\"600\" fill=\"var(--navy)\">73x</text><text x=\"233\" y=\"158\" text-anchor=\"middle\" font-family=\"-apple-system, sans-serif\" font-size=\"11\" fill=\"var(--ink-soft)\">verão</text></svg>",
+        "legenda": "A aceleração que o Claude entregou reescrevendo o mesmo tipo de código de GPU — de 7x mais rápido na primavera pra 73x no verão, sem quebrar nada no processo.",
         "afterParagraph": 1
       },
       "media": {
         "media": {
           "kind": "video",
           "youtubeId": "8zIcP5WlShw",
-          "legenda": "A palestra de Jack Clark no Cosmos HAI Lab (maio de 2026) — a mesma que ele deu logo depois de voltar da licença e decidir que precisava falar sobre isso publicamente."
+          "legenda": "Jack Clark no Cosmos HAI Lab, maio de 2026."
         },
         "afterParagraph": 3
       },
@@ -76,13 +80,12 @@
     },
     {
       "id": "decart-ipo",
-      "kicker": "Follow the money",
+      "kicker": "Essa é mais pro seu repertório de economia",
       "titulo": "US$ 6 bilhões pra ficar mais barata, na mesma semana do maior IPO já cogitado",
       "paragrafos": [
-        "Duas notícias sobre a Anthropic saíram na mesma semana e, juntas, contam uma história melhor que cada uma sozinha. A empresa por trás do Claude está em conversas pra comprar a startup israelense Decart por cerca de US$ 6 bilhões — a maior aquisição da história dela — bem na semana em que investidores já desenham uma avaliação de até US$ 2 trilhões pra um IPO em outubro.",
-        "A Decart não faz um concorrente do Claude. Ela faz software que espreme mais trabalho do mesmo chip, baixando o custo de treinar e rodar modelo de IA. É uma aposta em ficar magra, não em ficar mais vistosa — e eu gosto do timing dela: com modelo chinês mais barato pressionando todo mundo e investidor cansado de conta de compute sem fundo, gastar bilhões numa empresa que existe pra baixar sua própria conta de luz é o tipo de decisão que parece chata até você entender por que ela é a mais inteligente da semana.",
-        "O tamanho da conta que se desenha pro IPO é dizer que a Anthropic vale hoje o dobro do que valia há três meses. Um investidor ouvido pela Financial Times foi direto: \"se a Anthropic está crescendo 800% ao ano, no mínimo ela deveria negociar a 30 vezes a receita\" — o que dá justamente a faixa de US$ 2 a 3 trilhões.",
-        "Minha ressalva, porque acho que vale mais do que a manchete: o modelo mais avançado da Anthropic custa duas vezes e meia mais pra usar que o da OpenAI, e empresa já está migrando pra modelo mais barato quando pode. Comprar eficiência bilhões antes de abrir o capital não é só estratégia — é também confissão de que o próprio custo virou o argumento mais frágil da empresa."
+        "Duas notícias sobre a Anthropic saíram na mesma semana e, juntas, contam uma história bem melhor que cada uma sozinha — desse tipo de coisa que eu adoro juntar pra você. A empresa por trás do Claude está em conversas pra comprar a startup israelense Decart por cerca de US$ 6 bilhões — a maior aquisição da história dela — bem na semana em que investidores já desenham uma avaliação de até US$ 2 trilhões pra um IPO em outubro.",
+        "A Decart não faz um concorrente do Claude, e é aí que a coisa fica interessante: ela faz software que espreme mais trabalho do mesmo chip, baixando o custo de treinar e rodar modelo de IA. É uma aposta em ficar magra, não em ficar mais vistosa — e eu confesso que gosto do timing dela. Com modelo chinês mais barato pressionando todo mundo e investidor cansado de conta de compute sem fundo, gastar bilhões numa empresa que existe só pra baixar sua própria conta de luz é o tipo de decisão que parece chata até você entender por que ela é a mais esperta da semana.",
+        "O tamanho da conta que se desenha pro IPO é dizer que a Anthropic vale hoje o dobro do que valia há três meses. Um investidor ouvido pela Financial Times foi direto: \"se a Anthropic está crescendo 800% ao ano, no mínimo ela deveria negociar a 30 vezes a receita\" — o que dá justamente a faixa de US$ 2 a 3 trilhões."
       ],
       "concept": {
         "termo": "IPO",
@@ -105,10 +108,10 @@
     },
     {
       "id": "de-raspao-superintelligence",
-      "kicker": "Rapidinho",
+      "kicker": "Rapidinho, mais por curiosidade",
       "titulo": "Uma startup de meses de vida quer literalmente reconstruir IA sozinha",
       "paragrafos": [
-        "De raspão, porque vale um parágrafo, não uma seção inteira: a Recursive Superintelligence, fundada há poucos meses por ex-Google, ex-Meta e ex-OpenAI, já levantou US$ 650 milhões pra apostar na mesma tese da Anthropic lá em cima — só que como produto de startup em estágio inicial, sem o histórico de dez anos pra sustentar a promessa. É o tipo de aposta que só faz sentido se você acreditar que a curva realmente está acelerando."
+        "De raspão, porque vale só um parágrafo, não uma seção inteira — mas achei divertido demais pra deixar de fora: a Recursive Superintelligence, fundada há poucos meses por ex-Google, ex-Meta e ex-OpenAI, já levantou US$ 650 milhões pra apostar na mesma tese da Anthropic lá em cima, só que como produto de startup em estágio inicial, sem o histórico de dez anos pra sustentar a promessa. É o tipo de aposta que só faz sentido se você acreditar de verdade que a curva está acelerando — e o nome da empresa não podia ser mais na cara."
       ],
       "fonte": {
         "nome": "TIME",
@@ -117,10 +120,10 @@
     },
     {
       "id": "de-raspao-riot",
-      "kicker": "Rapidinho",
+      "kicker": "Rapidinho, mais pela ironia",
       "titulo": "Uma ex-mineradora de bitcoin virou senhoria de compute da Anthropic",
       "paragrafos": [
-        "E mais um, porque a ironia é boa demais pra deixar de fora: a Anthropic fechou compute com a Riot Platforms — que minerava 1.587 bitcoins por trimestre — por até US$ 16,1 bilhões em 20 anos. A galpão que antes fazia hash de bloco agora aluga 191 megawatts pra rodar o Claude. As ações da Riot subiram 25% no anúncio. A energia que antes ia pra conjurar moeda digital agora vai pra conjurar inteligência — e algum lugar aí tem uma lição sobre pra onde o dinheiro realmente está indo nessa década."
+        "E mais um de raspão, porque a ironia é boa demais pra deixar de fora: a Anthropic fechou compute com a Riot Platforms — que minerava 1.587 bitcoins por trimestre — por até US$ 16,1 bilhões em 20 anos. O galpão que antes fazia hash de bloco agora aluga 191 megawatts pra rodar o Claude, e as ações da Riot subiram 25% no anúncio. A energia que antes ia pra conjurar moeda digital agora vai pra conjurar inteligência — e algum lugar aí tem uma lição boa sobre pra onde o dinheiro de verdade está indo nessa década."
       ],
       "media": {
         "media": {
@@ -139,7 +142,7 @@
   ],
   "fechamento": {
     "paragrafos": [
-      "Se eu tivesse que resumir o dia numa frase: tanto a medicina brasileira quanto a própria Anthropic estão tentando, ao mesmo tempo, descobrir o que fazer com uma IA que já pesa demais pra ficar sem supervisão — só que numa ponta isso virou lei com prazo, e na outra ainda é debate em aberto dentro do laboratório que constrói o Claude.",
+      "Se eu tivesse que resumir o dia numa frase: tanto a medicina brasileira quanto a própria Anthropic estão tentando, ao mesmo tempo, descobrir o que fazer com uma IA que já pesa demais pra ficar sem supervisão — só que numa ponta isso virou lei com prazo, e na outra ainda é debate em aberto dentro do laboratório que constrói o Claude. Gostei de juntar essas duas pontas hoje; não é sempre que elas se encontram tão bem.",
       "Uma coisa prática pra tirar disso: coloca 26/08 no calendário e revisa, com calma, como a IA entra hoje na anamnese da VitallCam — o que já fica registrado, e o que ainda falta pra virar uma trilha de auditoria de verdade. Não precisa ser hoje. Precisa ser antes da última semana."
     ],
     "assinatura": "Até amanhã, Arthur."

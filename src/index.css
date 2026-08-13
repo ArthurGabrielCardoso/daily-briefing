@@ -942,7 +942,7 @@
 /* =========================================================================
  * IMAGE FALLBACK
  * A failed photo swaps in one of the site's own illustrations instead of the
- * browser's broken-image icon — added 14/08/2026 so real photos are worth
+ * browser's broken-image icon — added 13/08/2026 so real photos are worth
  * trying even without confirming the URL loads first.
  * ======================================================================= */
 @layer components {
@@ -962,7 +962,7 @@
 /* =========================================================================
  * NEWSLETTER FORMAT
  * A single flowing long-read: narrower column, serif headline, prose voice.
- * Added 14/08/2026. Reuses the site's palette and the .rb narration classes
+ * Added 13/08/2026. Reuses the site's palette and the .rb narration classes
  * above so the reading experience (click a paragraph, hear it, watch it
  * highlight) is identical to the card format — only the layout differs.
  * ======================================================================= */
@@ -1118,5 +1118,22 @@
     .nl-title { font-size: 27px; }
     .nl-section-title { font-size: 21px; }
     .nl-pullquote-text, .nl-epigraph-text { font-size: 17px; }
+  }
+}
+
+/* Custom SVG visual — the escape hatch for whatever chart a given day needs. */
+@layer components {
+  .nl-custom-visual {
+    margin: 4px 0 28px;
+    padding: 18px;
+    background: #F1ECDF;
+    border-radius: 14px;
+  }
+  .nl-custom-visual svg { display: block; width: 100%; height: auto; max-height: 340px; }
+  .nl-custom-visual .cap {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    line-height: 1.4;
   }
 }

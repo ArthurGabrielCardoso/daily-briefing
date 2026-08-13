@@ -7,14 +7,21 @@ import { SourceLine } from './SourceLine';
 import { ConceptBox, MediaBlockView } from './blocks';
 
 function Extras({ section, index }: { section: NewsletterSection; index: number }) {
-  const { pullQuote, estatistica, concept, media } = extrasAfter(section, index);
-  if (!pullQuote && !estatistica && !concept && !media) return null;
+  const { pullQuote, estatistica, concept, media, visual } = extrasAfter(section, index);
+  if (!pullQuote && !estatistica && !concept && !media && !visual) return null;
   return (
     <>
       {media ? (
         <div className="nl-media">
           <MediaBlockView media={media.media} />
         </div>
+      ) : null}
+      {visual ? (
+        <figure className="nl-custom-visual">
+          {/* Trusted content: authored by the same pipeline that has write access to this repo. */}
+          <div dangerouslySetInnerHTML={{ __html: visual.svg }} />
+          {visual.legenda ? <figcaption className="cap">{visual.legenda}</figcaption> : null}
+        </figure>
       ) : null}
       {estatistica ? (
         <div className="nl-stat">

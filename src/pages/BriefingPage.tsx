@@ -99,7 +99,7 @@ function BriefingView({ briefing }: { briefing: AnyBriefing }) {
   return <CardsView briefing={briefing} />;
 }
 
-/** The flowing, first-person long-read — the current format (from 14/08/2026). */
+/** The flowing, first-person long-read — the current format (from 13/08/2026). */
 function NewsletterView({ briefing }: { briefing: Extract<AnyBriefing, { formato: 'newsletter' }> }) {
   const playerRef = useRef<HTMLDivElement>(null);
   const dates = useEditionDates();
@@ -131,7 +131,7 @@ function NewsletterView({ briefing }: { briefing: Extract<AnyBriefing, { formato
   );
 }
 
-/** The original card-based layout — kept so every edition before 14/08/2026 still renders as published. */
+/** The original card-based layout — kept so every edition before 13/08/2026 still renders as published. */
 function CardsView({ briefing }: { briefing: Extract<AnyBriefing, { materias: unknown }> }) {
   const playerRef = useRef<HTMLDivElement>(null);
   const dates = useEditionDates();
