@@ -6,7 +6,11 @@
   "kicker": "Edição de sexta-feira",
   "titulo": "O dia em que seu Claude Code parou de perguntar",
   "subtitulo": "O modo automático virou padrão hoje, a OpenAI publicou matemática inédita como quem publica um post, e o chefe do DeepMind foi bater na porta do Tesouro americano pedindo um árbitro pra tudo isso.",
-  "saudacao": "Bom dia, Arthur.",
+  "epigrafe": {
+    "texto": "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
+    "autor": "Alan Turing, \"Computing Machinery and Intelligence\" (1950)"
+  },
+  "saudacao": "Excelente dia, Arthur.",
   "abertura": [
     "Agenda livre hoje, de novo — nada marcado. E o aviso que te dei ontem sobre o token do GitHub não sumiu, só ficou mais sério: o e-mail dizia que o \"briefing-arthur-deploy\" venceria em 1 dia, e esse dia é hoje. Se esta edição chegou até você publicada, o token ainda aguentou o tranco; mas não é motivo pra deixar pra depois de novo — gera um substituto ainda hoje, porque a próxima edição não vai ter a mesma sorte se você não fizer isso.",
     "Por coincidência, o resto do dia gira em torno do mesmo tema: quanto controle a gente abre mão em troca de velocidade. Hoje é literalmente o dia em que a Anthropic muda o comportamento padrão do Claude Code pra você e pra qualquer pessoa no plano Pro, Max ou Team — de pedir licença a cada comando pra agir sozinho, com um classificador no lugar da sua aprovação manual. Isso te afeta direto, todo santo dia, na VitallCam.",
