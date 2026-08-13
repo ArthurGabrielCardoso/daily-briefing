@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { parseBriefing, type Briefing } from '@/types/briefing';
+import { parseAnyBriefing, isNewsletter, type AnyBriefing } from '@/types/briefing';
 import { useAudioManifest, useNarration } from '@/hooks/useNarration';
 import { materiaOffsets, readBlocksOf } from '@shared/readBlocks.js';
 import { ReadingProvider } from '@/components/ReadBlock';
@@ -10,6 +10,7 @@ import { Capa } from '@/components/Capa';
 import { Materia } from '@/components/Materia';
 import { RadarRapido } from '@/components/RadarRapido';
 import { Encerramento } from '@/components/Encerramento';
+import { NewsletterArticle } from '@/components/NewsletterArticle';
 import { StickyPlayer } from '@/components/StickyPlayer';
 import { EditionNav } from '@/components/EditionNav';
 import { SectionRail, type RailItem } from '@/components/SectionRail';
@@ -17,7 +18,7 @@ import { SectionRail, type RailItem } from '@/components/SectionRail';
 type LoadState =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
-  | { kind: 'ready'; briefing: Briefing };
+  | { kind: 'ready'; briefing: AnyBriefing };
 
 export function BriefingPage() {
   const { date } = useParams<{ date: string }>();
@@ -36,7 +37,7 @@ export function BriefingPage() {
       })
       .then((json) => {
         if (cancelled) return;
-        const briefing = parseBriefing(json);
+        const briefing = parseAnyBriefing(json);
         // "/" resolves to the newest edition and settles on its permalink.
         if (!date) {
           navigate(`/briefing/${briefing.date}`, { replace: true });
@@ -66,10 +67,8 @@ export function BriefingPage() {
   return <BriefingView briefing={state.briefing} />;
 }
 
-function BriefingView({ briefing }: { briefing: Briefing }) {
-  const playerRef = useRef<HTMLDivElement>(null);
+function useEditionDates() {
   const [dates, setDates] = useState<string[]>([]);
-
   useEffect(() => {
     let cancelled = false;
     fetch('/api/briefings')
@@ -84,8 +83,59 @@ function BriefingView({ briefing }: { briefing: Briefing }) {
       cancelled = true;
     };
   }, []);
+  return dates;
+}
 
-  // Shared with the audio generator so block N means the same thing on both sides.
+function BriefingView({ briefing }: { briefing: AnyBriefing }) {
+  useEffect(() => {
+    document.title = `Briefing Diário — Arthur — ${new Date(
+      briefing.date + 'T12:00:00'
+    ).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  }, [briefing.date]);
+
+  if (isNewsletter(briefing)) {
+    return <NewsletterView briefing={briefing} />;
+  }
+  return <CardsView briefing={briefing} />;
+}
+
+/** The flowing, first-person long-read — the current format (from 14/08/2026). */
+function NewsletterView({ briefing }: { briefing: Extract<AnyBriefing, { formato: 'newsletter' }> }) {
+  const playerRef = useRef<HTMLDivElement>(null);
+  const dates = useEditionDates();
+
+  const readBlocks = useMemo(() => readBlocksOf(briefing), [briefing]);
+
+  const railItems = useMemo<RailItem[]>(() => {
+    const items: RailItem[] = [{ id: 'topo', label: 'Abertura' }];
+    briefing.secoes.forEach((s) => items.push({ id: s.id, label: s.titulo }));
+    items.push({ id: 'fechamento', label: 'Pra fechar' });
+    return items;
+  }, [briefing]);
+
+  const { manifest } = useAudioManifest(briefing.date);
+  const speech = useNarration(readBlocks, manifest, `briefing:pos:${briefing.date}`);
+
+  return (
+    <ReadingProvider
+      value={{ activeIndex: speech.activeIndex, playFrom: speech.playFrom, enabled: speech.supported }}
+    >
+      <div className="briefing newsletter-page">
+        <StickyPlayer speech={speech} anchorRef={playerRef} />
+        <SectionRail items={railItems} />
+        <Masthead edition={briefing} speech={speech} playerRef={playerRef} />
+        <NewsletterArticle briefing={briefing} />
+        <EditionNav dates={dates} current={briefing.date} />
+      </div>
+    </ReadingProvider>
+  );
+}
+
+/** The original card-based layout — kept so every edition before 14/08/2026 still renders as published. */
+function CardsView({ briefing }: { briefing: Extract<AnyBriefing, { materias: unknown }> }) {
+  const playerRef = useRef<HTMLDivElement>(null);
+  const dates = useEditionDates();
+
   const readBlocks = useMemo(() => readBlocksOf(briefing), [briefing]);
   const offsets = useMemo(() => materiaOffsets(briefing), [briefing]);
 
@@ -100,25 +150,15 @@ function BriefingView({ briefing }: { briefing: Briefing }) {
   const { manifest } = useAudioManifest(briefing.date);
   const speech = useNarration(readBlocks, manifest, `briefing:pos:${briefing.date}`);
 
-  useEffect(() => {
-    document.title = `Briefing Diário — Arthur — ${new Date(
-      briefing.date + 'T12:00:00'
-    ).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
-  }, [briefing.date]);
-
   return (
     <ReadingProvider
-      value={{
-        activeIndex: speech.activeIndex,
-        playFrom: speech.playFrom,
-        enabled: speech.supported,
-      }}
+      value={{ activeIndex: speech.activeIndex, playFrom: speech.playFrom, enabled: speech.supported }}
     >
       <div className="briefing">
         <StickyPlayer speech={speech} anchorRef={playerRef} />
         <SectionRail items={railItems} />
 
-        <Masthead briefing={briefing} speech={speech} playerRef={playerRef} />
+        <Masthead edition={briefing} speech={speech} playerRef={playerRef} />
         <SeuDia seuDia={briefing.seuDia} />
 
         <main>

@@ -938,3 +938,185 @@
     .edition-nav-link.is-empty { display: none; }
   }
 }
+
+/* =========================================================================
+ * IMAGE FALLBACK
+ * A failed photo swaps in one of the site's own illustrations instead of the
+ * browser's broken-image icon — added 14/08/2026 so real photos are worth
+ * trying even without confirming the URL loads first.
+ * ======================================================================= */
+@layer components {
+  .editorial-img.is-fallback { background: var(--navy2); }
+  .img-fallback-art {
+    width: 100%;
+    height: 100%;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .img-fallback-art svg { width: 46%; height: auto; opacity: 0.85; }
+  .logo-img { max-height: 48px; width: auto; }
+}
+
+/* =========================================================================
+ * NEWSLETTER FORMAT
+ * A single flowing long-read: narrower column, serif headline, prose voice.
+ * Added 14/08/2026. Reuses the site's palette and the .rb narration classes
+ * above so the reading experience (click a paragraph, hear it, watch it
+ * highlight) is identical to the card format — only the layout differs.
+ * ======================================================================= */
+@layer components {
+  .nl-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .nl-hero {
+    padding: clamp(36px, 6vw, 64px) 0 12px;
+  }
+  .nl-kicker {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nl-kicker::before { content: ''; width: 16px; height: 1px; background: var(--gold); display: inline-block; }
+  .nl-reading-time { color: var(--ink-faint); font-weight: 400; text-transform: none; letter-spacing: normal; margin-left: auto; }
+  .nl-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(30px, 4.6vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    margin: 0 0 14px;
+  }
+  .nl-subtitle {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 28px;
+    max-width: 62ch;
+  }
+
+  .nl-epigraph {
+    margin: 0 0 32px;
+    padding: 4px 0 4px 20px;
+    border-left: 3px solid var(--gold);
+  }
+  .nl-epigraph-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nl-epigraph-author {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  .nl-greeting {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 21px;
+    color: var(--navy);
+    margin: 0 0 18px;
+  }
+
+  .nl-open { padding-bottom: 8px; }
+  .nl-open p, .nl-section p, .nl-close p {
+    font-size: 17px;
+    line-height: 1.72;
+    color: var(--ink);
+    margin: 0 0 20px;
+  }
+  .nl-open .rb, .nl-section .rb, .nl-close .rb { margin: 0 -8px 20px; padding: 3px 8px; }
+
+  .nl-section {
+    padding: clamp(30px, 4.4vw, 48px) 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .nl-section-kicker {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+  }
+  .nl-section-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.25;
+    color: var(--navy);
+    margin: 0 0 20px;
+  }
+
+  .nl-pullquote {
+    margin: 8px 0 28px;
+    padding: 2px 0 2px 22px;
+    border-left: 3px solid var(--gold-bright);
+  }
+  .nl-pullquote-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--petrol);
+  }
+  .nl-pullquote-credit {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+  }
+
+  .nl-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 4px 0 28px;
+    padding: 14px 18px;
+    background: #F1ECDF;
+    border-radius: 12px;
+  }
+  .nl-stat-num {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 30px;
+    color: var(--petrol);
+    white-space: nowrap;
+  }
+  .nl-stat-label { font-size: 13.5px; color: var(--ink-soft); line-height: 1.4; }
+
+  .nl-media { margin: 4px 0 28px; }
+  .nl-media .editorial-img { height: clamp(220px, 32vw, 360px); }
+  .nl-media .svg-hero { height: clamp(180px, 26vw, 280px); }
+
+  .nl-source { margin-top: 4px; }
+
+  .nl-close {
+    padding: clamp(30px, 4.4vw, 48px) 0 clamp(48px, 7vw, 80px);
+    border-top: 1px solid var(--hairline);
+  }
+  .nl-signature {
+    margin-top: 12px;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--navy);
+  }
+
+  @media (max-width: 640px) {
+    .nl-title { font-size: 27px; }
+    .nl-section-title { font-size: 21px; }
+    .nl-pullquote-text, .nl-epigraph-text { font-size: 17px; }
+  }
+}

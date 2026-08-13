@@ -195,3 +195,123 @@ export function blocksIn(blocks: Block[] | undefined, slot: Slot): Block[] {
 export function blocksAfter(blocks: Block[] | undefined, index: number): Block[] {
   return blocksIn(blocks, 'inline').filter((b) => (b.afterParagraph ?? -1) === index);
 }
+
+/* =========================================================================
+ * NEWSLETTER FORMAT (v2)
+ * ---------------------------------------------------------------------
+ * Introduced 14/08/2026 at Arthur's request: a single flowing long-read,
+ * written in first person by Claude as a personal mentor — voice, opinion
+ * and narrative structure, not a digest of cards. Editions before this date
+ * keep using the schema above (`briefingSchema` / `Briefing`); this file
+ * only ever *adds* types, it never repurposes the old ones, so every old
+ * edition in seed/briefings/ keeps rendering exactly as it always has.
+ *
+ * Both formats share the same `fonteSchema` and `mediaBlockSchema` above.
+ * ======================================================================= */
+
+/** A short pulled quote, dropped into the flow of a section. */
+export const pullQuoteSchema = z.object({
+  texto: z.string(),
+  creditos: z.string().optional(),
+  /** Paragraph index (within the section) this quote follows. -1 = before the first. */
+  afterParagraph: z.number(),
+});
+
+/** A single emphasized figure, woven inline rather than boxed like the old statCard. */
+export const inlineStatSchema = z.object({
+  numero: z.string(),
+  label: z.string(),
+  afterParagraph: z.number(),
+});
+
+/** Same glossary aside as the card format, just positioned by paragraph index. */
+export const inlineConceptSchema = z.object({
+  termo: z.string(),
+  texto: z.string(),
+  afterParagraph: z.number(),
+});
+
+/** One embedded photo/video/svg/logo, positioned by paragraph index. */
+export const inlineMediaSchema = z.object({
+  media: mediaBlockSchema,
+  afterParagraph: z.number(),
+});
+
+export const newsletterSectionSchema = z.object({
+  id: z.string(),
+  /** Small label above the heading — a date, a place, a one-word frame. Optional. */
+  kicker: z.string().optional(),
+  titulo: z.string(),
+  /** Flowing prose. Each entry is one read-aloud block, same contract as the old format. */
+  paragrafos: z.array(z.string()).min(1),
+  pullQuote: pullQuoteSchema.optional(),
+  estatistica: inlineStatSchema.optional(),
+  concept: inlineConceptSchema.optional(),
+  media: inlineMediaSchema.optional(),
+  fonte: fonteSchema,
+});
+
+export const newsletterBriefingSchema = z.object({
+  formato: z.literal('newsletter'),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  weekday: z.string(),
+  /** e.g. "~9 minutos de leitura" */
+  tempoLeitura: z.string(),
+  /** Small eyebrow above the title. */
+  kicker: z.string(),
+  titulo: z.string(),
+  subtitulo: z.string().optional(),
+  /** Opening epigraph — a quote to set the tone, like the Mia Couto line in the reference newsletter. */
+  epigrafe: z
+    .object({
+      texto: z.string(),
+      autor: z.string(),
+    })
+    .optional(),
+  /** Ritual opening line — "E aí, Arthur." or whatever the mentor voice settles into. */
+  saudacao: z.string(),
+  /** Personal opening paragraphs: the day, the inbox, the frame for what follows. Read-blocks. */
+  abertura: z.array(z.string()).min(1),
+  /** The raw facts behind the opening — kept structured even though `abertura` is where they get woven into prose. */
+  seuDia: z.object({
+    agenda: z.string(),
+    alerta: z.string().optional(),
+  }),
+  secoes: z.array(newsletterSectionSchema).min(1),
+  fechamento: z.object({
+    paragrafos: z.array(z.string()).min(1),
+    assinatura: z.string(),
+  }),
+});
+
+export type PullQuote = z.infer<typeof pullQuoteSchema>;
+export type InlineStat = z.infer<typeof inlineStatSchema>;
+export type InlineConcept = z.infer<typeof inlineConceptSchema>;
+export type InlineMedia = z.infer<typeof inlineMediaSchema>;
+export type NewsletterSection = z.infer<typeof newsletterSectionSchema>;
+export type NewsletterBriefing = z.infer<typeof newsletterBriefingSchema>;
+
+/** Union of every edition shape the site can render. */
+export const anyBriefingSchema = z.union([newsletterBriefingSchema, briefingSchema]);
+export type AnyBriefing = Briefing | NewsletterBriefing;
+
+export function parseAnyBriefing(input: unknown): AnyBriefing {
+  return anyBriefingSchema.parse(input);
+}
+
+export function isNewsletter(b: AnyBriefing): b is NewsletterBriefing {
+  return (b as { formato?: string }).formato === 'newsletter';
+}
+
+/** Extras attached to a given paragraph index within one newsletter section (-1 = before the first). */
+export function extrasAfter(
+  section: NewsletterSection,
+  index: number
+): { pullQuote?: PullQuote; estatistica?: InlineStat; concept?: InlineConcept; media?: InlineMedia } {
+  const out: ReturnType<typeof extrasAfter> = {};
+  if (section.pullQuote && section.pullQuote.afterParagraph === index) out.pullQuote = section.pullQuote;
+  if (section.estatistica && section.estatistica.afterParagraph === index) out.estatistica = section.estatistica;
+  if (section.concept && section.concept.afterParagraph === index) out.concept = section.concept;
+  if (section.media && section.media.afterParagraph === index) out.media = section.media;
+  return out;
+}

@@ -1,4 +1,6 @@
-import type { Caption, SvgName } from '@/types/briefing';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
+import type { Caption, MediaBlock, SvgName } from '@/types/briefing';
 import { SvgArt } from './SvgArt';
 
 export { SvgArt, TerrainSvg } from './SvgArt';
@@ -51,20 +53,72 @@ function CaptionText({ caption }: { caption: Caption }) {
   );
 }
 
+/**
+ * An `<img>` that never shows the browser's broken-image icon. A failed load
+ * (dead link, hotlink block, CORS) quietly swaps in one of the site's own
+ * illustrations instead — so a real photo is always worth trying, even
+ * without first confirming the URL loads.
+ */
+export function ImgWithFallback({
+  src,
+  alt,
+  fallback = 'trend',
+  className,
+}: {
+  src: string;
+  alt: string;
+  fallback?: SvgName;
+  className?: string;
+}) {
+  const [broken, setBroken] = useState(false);
+  if (broken) {
+    return (
+      <div className={cn('img-fallback-art', className)} role="img" aria-label={alt}>
+        <SvgArt name={fallback} variant="hero" />
+      </div>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className={className}
+      onError={() => setBroken(true)}
+    />
+  );
+}
+
 export function EditorialImage({
   src,
   alt,
   caption,
   style,
+  fallback = 'trend',
 }: {
   src: string;
   alt: string;
   caption: Caption;
   style?: React.CSSProperties;
+  fallback?: SvgName;
 }) {
+  const [broken, setBroken] = useState(false);
   return (
-    <div className="editorial-img" style={style}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    <div className={cn('editorial-img', broken && 'is-fallback')} style={style}>
+      {broken ? (
+        <div className="img-fallback-art">
+          <SvgArt name={fallback} variant="hero" />
+        </div>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onError={() => setBroken(true)}
+        />
+      )}
       <div className="cap">
         <CaptionText caption={caption} />
       </div>
@@ -131,4 +185,48 @@ export function BarChart({
       {nota ? <div className="bar-chart-note">{nota}</div> : null}
     </div>
   );
+}
+
+/**
+ * Renders any of the four media kinds (photo/video/svg/logo) the same way in
+ * every context that embeds one — the cover, the radar cards, and now the
+ * newsletter sections all go through this one switch.
+ */
+export function MediaBlockView({
+  media,
+  style,
+  className,
+  fallback = 'trend',
+}: {
+  media: MediaBlock;
+  style?: React.CSSProperties;
+  className?: string;
+  fallback?: SvgName;
+}) {
+  switch (media.kind) {
+    case 'photo':
+      return (
+        <EditorialImage
+          src={media.src}
+          alt={media.alt}
+          caption={{ text: media.credito }}
+          style={style}
+          fallback={fallback}
+        />
+      );
+    case 'video':
+      return (
+        <div className={className}>
+          <VideoEmbed youtubeId={media.youtubeId} start={media.start} legenda={media.legenda} />
+        </div>
+      );
+    case 'svg':
+      return <SvgHero name={media.name} legenda={media.legenda} className={className} />;
+    case 'logo':
+      return (
+        <div className={cn('svg-hero', className)} style={style}>
+          <ImgWithFallback src={media.src} alt={media.alt} fallback={fallback} className="logo-img" />
+        </div>
+      );
+  }
 }

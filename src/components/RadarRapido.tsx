@@ -1,41 +1,32 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { MediaBlock, RadarItem } from '@/types/briefing';
+import type { RadarItem } from '@/types/briefing';
 import { useReveal } from '@/hooks/useReveal';
 import { SourceLine } from './SourceLine';
-import { SvgArt } from './blocks';
+import { MediaBlockView } from './blocks';
 
-function RadarThumb({ thumb }: { thumb: MediaBlock }) {
-  switch (thumb.kind) {
-    case 'photo':
-      return (
-        <div className="radar-thumb">
-          <img src={thumb.src} alt={thumb.alt} loading="lazy" decoding="async" />
-        </div>
-      );
-    case 'logo':
-      return (
-        <div className="radar-thumb logo-thumb">
-          <img src={thumb.src} alt={thumb.alt} loading="lazy" decoding="async" />
-        </div>
-      );
-    case 'svg':
-      return (
-        <div className="radar-thumb vector-thumb">
-          <SvgArt name={thumb.name} variant="thumb" />
-        </div>
-      );
-    case 'video':
-      return (
-        <div className="radar-thumb">
-          <img
-            src={`https://i.ytimg.com/vi/${thumb.youtubeId}/hqdefault.jpg`}
-            alt={thumb.legenda}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      );
+function RadarThumb({ thumb }: { thumb: RadarItem['thumb'] }) {
+  if (thumb.kind === 'video') {
+    return (
+      <div className="radar-thumb">
+        <img
+          src={`https://i.ytimg.com/vi/${thumb.youtubeId}/hqdefault.jpg`}
+          alt={thumb.legenda}
+          loading="lazy"
+          decoding="async"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+        />
+      </div>
+    );
   }
+  const wrapClass =
+    thumb.kind === 'svg' ? 'radar-thumb vector-thumb' : thumb.kind === 'logo' ? 'radar-thumb logo-thumb' : 'radar-thumb';
+  return (
+    <div className={wrapClass}>
+      <MediaBlockView media={thumb} fallback="bars" />
+    </div>
+  );
 }
 
 export function RadarRapido({ radar }: { radar: RadarItem[] }) {
