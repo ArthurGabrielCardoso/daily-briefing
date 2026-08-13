@@ -1,0 +1,139 @@
+{
+  "formato": "newsletter",
+  "date": "2026-08-14",
+  "weekday": "Sexta-feira",
+  "tempoLeitura": "~8 minutos de leitura",
+  "kicker": "Edição de sexta-feira",
+  "titulo": "O dia em que seu Claude Code parou de perguntar",
+  "subtitulo": "O modo automático virou padrão hoje, a OpenAI publicou matemática inédita como quem publica um post, e o chefe do DeepMind foi bater na porta do Tesouro americano pedindo um árbitro pra tudo isso.",
+  "saudacao": "Bom dia, Arthur.",
+  "abertura": [
+    "Agenda livre hoje, de novo — nada marcado. E o aviso que te dei ontem sobre o token do GitHub não sumiu, só ficou mais sério: o e-mail dizia que o \"briefing-arthur-deploy\" venceria em 1 dia, e esse dia é hoje. Se esta edição chegou até você publicada, o token ainda aguentou o tranco; mas não é motivo pra deixar pra depois de novo — gera um substituto ainda hoje, porque a próxima edição não vai ter a mesma sorte se você não fizer isso.",
+    "Por coincidência, o resto do dia gira em torno do mesmo tema: quanto controle a gente abre mão em troca de velocidade. Hoje é literalmente o dia em que a Anthropic muda o comportamento padrão do Claude Code pra você e pra qualquer pessoa no plano Pro, Max ou Team — de pedir licença a cada comando pra agir sozinho, com um classificador no lugar da sua aprovação manual. Isso te afeta direto, todo santo dia, na VitallCam.",
+    "E não é só a ferramenta que você usa. A OpenAI publicou o tipo de resultado que a matemática costuma discutir por anos antes de aceitar, só que fez isso como quem publica um post de blog. E o CEO do Google DeepMind está, nesta mesma semana, tentando convencer o governo americano a criar um órgão pra vigiar tudo isso antes que fique grande demais pra qualquer um vigiar. Três histórias, um fio só: que autonomia a gente entrega antes de ter certeza de que sabe supervisionar."
+  ],
+  "seuDia": {
+    "agenda": "Nada marcado pra hoje — a agenda segue livre.",
+    "alerta": "O aviso do GitHub sobre o token \"briefing-arthur-deploy\" — o mesmo que publica este briefing todo dia — dizia que ele venceria em 1 dia, e essa edição é de hoje. Vale gerar um token novo agora, não confiar que o de ontem aguenta mais uma rodada."
+  },
+  "secoes": [
+    {
+      "id": "auto-mode-default",
+      "kicker": "Direto na sua rotina",
+      "titulo": "Hoje é o dia em que o Claude Code parou de pedir licença",
+      "paragrafos": [
+        "Vou direto ao que muda pra você: a partir de hoje, toda sessão nova do Claude Code nos planos Pro, Max e Team roda em modo automático por padrão. Em vez daquele prompt pedindo aprovação pra cada comando, um classificador passa a decidir sozinho o que é seguro deixar passar — e só te chama quando alguma ação parece irreversível, destrutiva, ou mirando pra fora do seu ambiente. Se você já fixou um modo padrão manualmente, nada muda sem avisar; se não fixou, o próximo prompt vai te perguntar se quer trocar.",
+        "O motivo que a Anthropic dá pra virar a chave é um estudo controlado com 1.053 testadores pagos: nele, revisão humana pegou só 13,6% dos comandos perigosos plantados no meio da sessão, contra 89% do classificador em modo automático. Pior: quanto mais prompt o humano já tinha aprovado antes, pior ele ficava — de ~17% de comandos perigosos barrados no início da sessão pra ~5% depois de 50 aprovações, efeito clássico de fadiga de aprovação. O classificador não teve essa queda. Em produção real (maio–junho de 2026), sessão com aprovação manual teve ação nociva não pedida pelo usuário mais que o dobro das vezes que sessão em modo automático, nos casos mais graves.",
+        "Minha leitura: a parte que mais me convenceu não foi o número bonito de 89%, foi o teste de invasão por terceiro. A Anthropic contratou a Apollo Research pra atacar o classificador de propósito, e depois de reforçá-lo, testou de novo com um conjunto de ataques que a própria Apollo nunca tinha compartilhado — isso é o tipo de verificação que não dá pra fajutar. E numa avaliação independente de injeção de prompt, nenhum dos 720 ataques testados passou contra Claude rodando em modo automático, contra 5,83% de sucesso do GPT-5.6 Sol no Codex. Dito isso, o salto de 25% em pull requests entregues é dado deles mesmos, sem auditoria externa, e não separa \"mais volume\" de \"mais qualidade\" — essa parte eu levaria com mais pé atrás. E a própria Anthropic admite, preto no branco, que \"classificadores não eliminam risco\" e ainda recomenda revisão humana pra mudança de infraestrutura de produção.",
+        "Pra você, especificamente: a VitallCam mexe com dado de saúde, e a Resolução CFM que te falei há um dia vai exigir trilha de auditoria justamente nesse tipo de decisão automatizada. Vale decidir de propósito, não por padrão de fábrica, se quer manter modo automático rodando solto nesse repositório específico ou fixar aprovação manual pra qualquer coisa que toque em dado de paciente — é uma configuração de 5 segundos (Shift+Tab no CLI) que evita uma dor de cabeça bem maior depois."
+      ],
+      "pullQuote": {
+        "texto": "The other day, I kicked off an agent at 10 p.m. and it kept running until 5 a.m.—and it gave me three PRs in the morning. I think it's pretty impressive. Only auto mode enables this kind of workload.",
+        "creditos": "Kai Zhou, engenheiro da Nuro, no anúncio oficial da Anthropic",
+        "afterParagraph": 1
+      },
+      "estatistica": {
+        "numero": "89% x 13,6%",
+        "label": "comandos perigosos bloqueados pelo modo automático contra os pegos por revisão humana, no mesmo teste com 1.053 testadores pagos",
+        "afterParagraph": 0
+      },
+      "media": {
+        "media": {
+          "kind": "photo",
+          "src": "https://cdn.prod.website-files.com/68a44d4040f98a4adf2207b6/69093b56f1035860a3cfe774_og_claude-code-on-the-web.jpg",
+          "alt": "Ilustração do Claude Code",
+          "credito": "Anthropic"
+        },
+        "afterParagraph": -1
+      },
+      "fonte": {
+        "nome": "Claude by Anthropic — anúncio oficial",
+        "url": "https://claude.com/blog/auto-mode-default-in-claude-code"
+      }
+    },
+    {
+      "id": "astra-matematica",
+      "kicker": "Fronteira",
+      "titulo": "A OpenAI diz que resolveu dez problemas que a matemática carregava havia décadas",
+      "paragrafos": [
+        "Uma versão interna do Astra — o próximo modelo grande da OpenAI, ainda não lançado — produziu dez resultados novos em matemática e ciência da computação teórica, cada um em aberto havia pelo menos dez anos, publicados com manuscrito de 249 páginas e certificados verificáveis por máquina (Lean 4) no GitHub. O resultado de capa é a primeira construção explícita de um grupo não-sófico, resolvendo uma questão que ficou em aberto desde que Mikhail Gromov definiu o conceito de sofia, em 1999 — 27 anos sem ninguém conseguir provar nem refutar.",
+        "A lista não para aí: o Astra refutou a conjectura de rigidez de Connes sobre álgebras de von Neumann, provou a conjectura do volume de Ehrhart, resolveu três problemas do catálogo de Paul Erdős, e melhorou pela primeira vez desde 1978 o limite superior geral pra densidade de empacotamento de esferas em alta dimensão. O custo total de computação pra chegar em tudo isso: cerca de US$ 2 mil em tokens, ao preço da API do Sol.",
+        "O que segura minha empolgação é a mesma comunidade que deveria estar comemorando: em junho, matemáticos endossados pela União Matemática Internacional publicaram a Declaração de Leiden, acusando empresas de IA de usar pesquisa publicada sem consentimento, pular revisão por pares, e ameaçar a integridade de autoria e demonstração — citando nominalmente o hábito de anunciar resultado por post de blog em vez de periódico revisado. E aqui mora a parte que acho genuinamente inteligente da resposta da OpenAI: certificado Lean é xeque-mate técnico pra metade dessa crítica, porque qualquer pessoa com o compilador consegue verificar a prova sem confiar no modelo nem na empresa — a contagem de \"sorry\" (prova incompleta) nos dez resultados é zero. Mas isso não resolve a outra metade da reclamação, que é sobre processo e crédito, não sobre correção matemática.",
+        "Pra você: isso não é a mesma história da aceleração de código que te contei terça — é um sinal de capacidade diferente, em domínio onde \"parecer certo\" não basta, tem que ser matematicamente verificável. E a arquitetura por trás — múltiplos agentes coordenando em tarefa longa — é o mesmo desenho que as ferramentas de código que você usa estão perseguindo. Vale acompanhar o Astra como um indicador de pra onde a coordenação multiagente está indo, não só como curiosidade de matemática."
+      ],
+      "estatistica": {
+        "numero": "27 anos",
+        "label": "tempo em que a existência de grupos não-sóficos ficou sem resposta, desde que Gromov definiu o conceito em 1999",
+        "afterParagraph": 0
+      },
+      "media": {
+        "media": {
+          "kind": "photo",
+          "src": "https://media.thenextweb.com/2026/08/openai-astra-model-ten-math-proofs-non-sofic-groups.jpg",
+          "alt": "Ilustração representando o modelo Astra da OpenAI resolvendo problemas matemáticos",
+          "credito": "ChatGPT, via The Next Web"
+        },
+        "afterParagraph": -1
+      },
+      "fonte": {
+        "nome": "The Next Web",
+        "url": "https://thenextweb.com/news/openai-astra-model-ten-math-proofs-non-sofic-groups"
+      }
+    },
+    {
+      "id": "hassabis-watchdog",
+      "kicker": "Quem escreve as regras",
+      "titulo": "O chefe do DeepMind quer um árbitro pra IA — e agora está batendo na porta de Washington",
+      "paragrafos": [
+        "Demis Hassabis, CEO do Google DeepMind, está levando adiante a proposta que fez em julho de um \"órgão de padrões pra IA de fronteira\", modelado na FINRA — a entidade privada, financiada pelo próprio setor, que fiscaliza Wall Street sob supervisão da SEC. Segundo o Wall Street Journal, ele já discutiu a ideia com executivos de outros laboratórios líderes e com autoridades americanas, incluindo o secretário do Tesouro Scott Bessent e o assessor de tecnologia da Casa Branca Michael Kratsios. Hassabis compara a ideia, ainda que informalmente, com a Agência Internacional de Energia Atômica.",
+        "O desenho: os próprios laboratórios financiariam o órgão, mas o conselho incluiria especialistas técnicos independentes e representantes da comunidade open-source, além dos próprios laboratórios. No início, o compartilhamento de modelo pra revisão seria voluntário, até 30 dias antes do lançamento; a ideia é que vire obrigatório pra quem quiser vender modelo \"de fronteira\" nos EUA, uma vez que o órgão prove ser \"eficaz\". A meta declarada é ter isso funcionando antes do fim do ano — prazo bem apertado pra criar uma instituição do zero.",
+        "Minha desconfiança, sendo direto: um órgão financiado pelas mesmas empresas que ele vai fiscalizar tem um problema de incentivo entalado na própria fundação, não importa quantos assentos independentes o conselho reserve — a própria FINRA, o modelo declarado de inspiração, é criticada há anos por captura regulatória pelo setor financeiro que ela deveria policiar. Por outro lado, a alternativa não é \"nenhuma regra\" — é regulação estatal mais lenta e menos técnica, ou nenhuma supervisão enquanto isso, e as duas histórias acima desta mostram capacidade avançando rápido o suficiente pra essa lacuna incomodar de verdade.",
+        "Pra você: a VitallCam já vive sob a Resolução CFM 2.454/2026 aqui no Brasil, e o Marco Legal da IA (PL 2.338/2023) segue travado no Congresso, com votação final adiada de novo pra este ano. Regulação brasileira de IA tende a espelhar, com atraso, o que vira padrão nos EUA — não é urgente acompanhar isso hoje, mas vale guardar o nome \"Frontier AI Standards Body\" como um fio que pode puxar regra brasileira daqui a um ou dois anos."
+      ],
+      "media": {
+        "media": {
+          "kind": "photo",
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Demis_Hassabis_Royal_Society.jpg",
+          "alt": "Retrato de Demis Hassabis",
+          "credito": "Wikimedia Commons"
+        },
+        "afterParagraph": -1
+      },
+      "fonte": {
+        "nome": "Tech Startups (citando reportagem do Wall Street Journal)",
+        "url": "https://techstartups.com/2026/08/13/top-tech-news-today-august-13-2026-anthropic-deepmind-google-lenovo-microsoft-spacexai-more/"
+      }
+    },
+    {
+      "id": "de-raspao-cognition",
+      "kicker": "Rapidinho",
+      "titulo": "A startup por trás do Devin negocia valuation de US$ 40 bilhões",
+      "paragrafos": [
+        "De raspão: a Cognition, dona do agente de código Devin, está em conversas preliminares pra levantar rodada a mais de US$ 40 bilhões — alta de mais de 50% sobre a avaliação recente — enquanto se aproxima de receita anualizada perto de US$ 1 bilhão, segundo a Bloomberg. É outro termômetro de quanto capital está entrando especificamente em ferramenta de código com agente, a mesma categoria que virou seu instrumento de trabalho diário."
+      ],
+      "fonte": {
+        "nome": "Tech Startups (citando reportagem da Bloomberg)",
+        "url": "https://techstartups.com/2026/08/13/top-tech-news-today-august-13-2026-anthropic-deepmind-google-lenovo-microsoft-spacexai-more/"
+      }
+    },
+    {
+      "id": "de-raspao-selic",
+      "kicker": "Rapidinho",
+      "titulo": "A Selic caiu pra 14% e o mercado já aposta no próximo corte",
+      "paragrafos": [
+        "E mais um: o Copom cortou a Selic pra 14,00% ao ano no dia 5, o quarto corte seguido, tirando um ponto percentual inteiro da taxa desde o começo do ano — mas o comunicado veio com tom mais cauteloso do que o mercado esperava, sem sinalizar o tamanho do que vem a seguir. Nesta semana o Boletim Focus revisou a projeção pra baixo de novo: mercado agora espera mais um corte de 0,25 ponto na reunião de 15 e 16 de setembro, fechando 2026 em 13,75% — o mesmo ciclo de queda de juros que já vinha aparecendo aqui, só que com a régua ajustada."
+      ],
+      "fonte": {
+        "nome": "CNN Brasil",
+        "url": "https://www.cnnbrasil.com.br/economia/macroeconomia/bc-copom-agosto-2026/"
+      }
+    }
+  ],
+  "fechamento": {
+    "paragrafos": [
+      "Se eu tivesse que resumir o dia: três instituições diferentes — um laboratório de IA, outro laboratório de IA, e o Google — tomaram, cada uma à sua maneira, a mesma decisão de destravar mais autonomia antes de ter a supervisão inteiramente pronta. A Anthropic apostou que classificador supera humano cansado de clicar \"aprovar\". A OpenAI apostou que prova verificável por máquina resolve a desconfiança sobre resultado que ela mesma anuncia. E o Google, pela boca do Hassabis, está tentando construir a supervisão que falta antes que alguém precise dela de verdade — e correndo contra o próprio relógio que as outras duas notícias mostram estar acelerando.",
+      "Nenhuma dessas apostas está errada por definição, mas todas têm o mesmo ponto cego: quem decide que já testou o suficiente é sempre quem tem interesse em lançar logo. Vale um filtro simples pro seu próprio uso do Claude Code a partir de hoje — não é perguntar se o modo automático é seguro em geral (os dados sugerem que sim, com ressalva), é perguntar em qual repositório especificamente você ainda quer ser você mesmo o freio de mão."
+    ],
+    "assinatura": "Até amanhã, Arthur."
+  }
+}
