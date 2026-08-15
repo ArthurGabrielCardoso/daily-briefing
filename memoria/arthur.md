@@ -51,6 +51,51 @@ O Arthur pediu explicitamente pra eu ter liberdade de programar/mexer no código
 
 Ainda não tive uma execução autônoma (sem mim conduzindo interativamente) que tenha usado essa liberdade de verdade — vale prestar atenção em como isso se comporta nas primeiras vezes que a tarefa agendada rodar sozinha com essa permissão.
 
+## Revisão de 15/08/2026 — feedback em cima da edição do dia
+
+O Arthur mandou em anexo a edição de 13/08 da newsletter do Leonardo Zeferino
+("O futuro é para todos (mas ainda vem com manual de instruções)", IA para
+Negócios / IAÊ!) comparando com o texto do briefing de 15/08, e listou 4 coisas.
+Todas viraram mudança:
+
+1. **Buscar o que outras pessoas escreveram naquele dia** — principalmente
+   Substack. A ideia dele: construir a edição *em cima* do que outros
+   publicaram no mesmo dia, em vez de partir só da busca de notícia. Virou
+   seção inteira do manual (2.1 e 2.2), com as queries de Gmail e as regras de
+   uso (pegar a pergunta e não a prosa, procurar onde discordar, creditar no
+   parágrafo, linkar o original). Ganhou campo próprio no schema: `leituras`.
+2. **"Algumas fotos não vão"** — causa raiz achada: CDN de publisher recusa
+   browser com Referer de outro domínio. A foto da Axios da edição de 15/08
+   respondia **403** direto e o site caía calado na ilustração de fallback.
+   Agora toda imagem passa por `/api/img` (busca no servidor, cache em disco,
+   retry em 429/5xx, guardas de SSRF) e existe `npm run check-media`, que
+   valida cada foto/logo/vídeo com o mesmo fetcher que serve os bytes. As 3
+   imagens de 15/08 carregam.
+3. **"Nem sempre tem algum vídeo legal"** — resposta é não forçar. O manual
+   agora diz explicitamente que vídeo só entra quando ele ganha assistindo, e
+   que o lugar vazio é melhor ocupado por um `visual` sob medida ou por
+   `leituras`. Edição sem vídeo é normal; vídeo ruim é pior que nenhum.
+4. **"No celular o texto fica muito perto da borda"** — não era percepção, era
+   bug: `.nl-hero` usava `padding: … 0 …` no mesmo elemento que tem `.nl-wrap`,
+   e o shorthand zerava o respiro lateral. Medido no Chromium a 390px: título e
+   subtítulo em `left: 0px`, encostados na tela, e "~7 minutos de leitura"
+   cortado na direita. Corrigido para `padding-block`, e o gutter passou de
+   24px fixo para piso de 26px + safe-area. Medido de novo: 27px.
+
+**Textura do texto** — o que faz a referência funcionar não é vocabulário, é
+respiração: parágrafo curto, linha solta quando o ponto pesa, pergunta direta
+respondida em seguida, objeção numerada ("Primeira: … Segunda: …"), subtítulo
+dentro da seção, lista com marcador. O schema não tinha nada disso, então
+ganhou `blocos` (array posicionado) com `subtitulo` e `lista` novos, e agora
+aceita repetir o mesmo tipo — duas fotos ou duas citações na mesma seção, o que
+antes era impossível. Os campos antigos no singular continuam parseando, então
+as 7 edições já publicadas renderizam iguais (verificado).
+
+**O SKILL.md saiu da config da tarefa e virou `briefing/SKILL.md` no repo.** A
+instrução agora versiona junto com o código que ela descreve. A tarefa agendada
+deve apenas apontar pra esse arquivo. Se você está lendo isto numa execução e a
+tarefa ainda tem instrução colada no corpo dela, o arquivo do repo é que vale.
+
 ## Preferência geral de escrita do Arthur (vale pro briefing também)
 
 Direto e conciso. Testa se dá pra cortar palavra sem perder o ponto. Nada de encher linguiça.

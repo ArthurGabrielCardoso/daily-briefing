@@ -251,6 +251,57 @@ export const inlineCustomVisualSchema = z.object({
   afterParagraph: z.number(),
 });
 
+/**
+ * A subheading *inside* a section — "O que ele defende", "Minha visão",
+ * "O que não é". Added 15/08/2026: a long section written as one flat run of
+ * paragraphs reads as a wall, and the reference newsletter breaks its longest
+ * pieces exactly this way, which is what makes a 14-minute read scannable.
+ */
+export const inlineSubheadSchema = z.object({
+  texto: z.string(),
+  afterParagraph: z.number(),
+});
+
+/**
+ * A bullet list. `strong` is the lead-in that gets bolded — "O eSIM que
+ * ativava antes do avião parar", then the explanation.
+ *
+ * Deliberately *not* part of the narration sequence (same as pull quotes and
+ * stats): the audio walks `paragrafos` only, so a list must stay a scannable
+ * restatement of something the surrounding prose already says. Substance that
+ * exists only inside a list is substance the audio version silently loses.
+ */
+export const inlineListSchema = z.object({
+  itens: z
+    .array(
+      z.object({
+        strong: z.string().optional(),
+        texto: z.string(),
+      })
+    )
+    .min(1),
+  afterParagraph: z.number(),
+});
+
+/**
+ * Anything that can be dropped between two paragraphs of a section.
+ *
+ * This replaces the original one-of-each fields (`pullQuote`, `estatistica`,
+ * `concept`, `media`, `visual`), which capped a section at a single photo and a
+ * single quote — a real constraint on any day with more than one thing worth
+ * showing. Those fields still parse and still render, so every edition already
+ * published keeps working untouched; new editions should use `blocos`.
+ */
+export const sectionBlockSchema = z.discriminatedUnion('kind', [
+  inlineSubheadSchema.extend({ kind: z.literal('subtitulo') }),
+  inlineListSchema.extend({ kind: z.literal('lista') }),
+  pullQuoteSchema.extend({ kind: z.literal('pullQuote') }),
+  inlineStatSchema.extend({ kind: z.literal('estatistica') }),
+  inlineConceptSchema.extend({ kind: z.literal('concept') }),
+  inlineMediaSchema.extend({ kind: z.literal('media') }),
+  inlineCustomVisualSchema.extend({ kind: z.literal('visual') }),
+]);
+
 export const newsletterSectionSchema = z.object({
   id: z.string(),
   /** Small label above the heading — a date, a place, a one-word frame. Optional. */
@@ -258,12 +309,31 @@ export const newsletterSectionSchema = z.object({
   titulo: z.string(),
   /** Flowing prose. Each entry is one read-aloud block, same contract as the old format. */
   paragrafos: z.array(z.string()).min(1),
+  /** Blocks woven between paragraphs, rendered in declaration order within each slot. */
+  blocos: z.array(sectionBlockSchema).optional(),
+  /* Legacy single-block fields — kept so published editions keep rendering. */
   pullQuote: pullQuoteSchema.optional(),
   estatistica: inlineStatSchema.optional(),
   concept: inlineConceptSchema.optional(),
   media: inlineMediaSchema.optional(),
   visual: inlineCustomVisualSchema.optional(),
   fonte: fonteSchema,
+});
+
+/**
+ * Other people's writing that fed this edition — the Substack that landed in
+ * the inbox that morning, the piece that argued the opposite. Added 15/08/2026
+ * at Arthur's request: he wants the day's newsletters read and built on, and
+ * when someone else's work shapes an edition, the edition should say so and
+ * send him to the original.
+ */
+export const leituraSchema = z.object({
+  titulo: z.string(),
+  /** Author or publication — "Leonardo Zeferino, IA para Negócios". */
+  autor: z.string(),
+  url: z.string(),
+  /** One line, in first person, on why it is worth his time. */
+  porque: z.string(),
 });
 
 export const newsletterBriefingSchema = z.object({
@@ -297,6 +367,8 @@ export const newsletterBriefingSchema = z.object({
     alerta: z.string().optional(),
   }),
   secoes: z.array(newsletterSectionSchema).min(1),
+  /** "O que eu li por aí" — the other newsletters and pieces behind today's edition. */
+  leituras: z.array(leituraSchema).optional(),
   fechamento: z.object({
     paragrafos: z.array(z.string()).min(1),
     assinatura: z.string(),
@@ -308,6 +380,10 @@ export type InlineStat = z.infer<typeof inlineStatSchema>;
 export type InlineConcept = z.infer<typeof inlineConceptSchema>;
 export type InlineMedia = z.infer<typeof inlineMediaSchema>;
 export type InlineCustomVisual = z.infer<typeof inlineCustomVisualSchema>;
+export type InlineSubhead = z.infer<typeof inlineSubheadSchema>;
+export type InlineList = z.infer<typeof inlineListSchema>;
+export type SectionBlock = z.infer<typeof sectionBlockSchema>;
+export type Leitura = z.infer<typeof leituraSchema>;
 export type NewsletterSection = z.infer<typeof newsletterSectionSchema>;
 export type NewsletterBriefing = z.infer<typeof newsletterBriefingSchema>;
 
@@ -323,22 +399,26 @@ export function isNewsletter(b: AnyBriefing): b is NewsletterBriefing {
   return (b as { formato?: string }).formato === 'newsletter';
 }
 
-/** Extras attached to a given paragraph index within one newsletter section (-1 = before the first). */
-export function extrasAfter(
-  section: NewsletterSection,
-  index: number
-): {
-  pullQuote?: PullQuote;
-  estatistica?: InlineStat;
-  concept?: InlineConcept;
-  media?: InlineMedia;
-  visual?: InlineCustomVisual;
-} {
-  const out: ReturnType<typeof extrasAfter> = {};
-  if (section.pullQuote && section.pullQuote.afterParagraph === index) out.pullQuote = section.pullQuote;
-  if (section.estatistica && section.estatistica.afterParagraph === index) out.estatistica = section.estatistica;
-  if (section.concept && section.concept.afterParagraph === index) out.concept = section.concept;
-  if (section.media && section.media.afterParagraph === index) out.media = section.media;
-  if (section.visual && section.visual.afterParagraph === index) out.visual = section.visual;
+/**
+ * Blocks that sit after a given paragraph of a section (-1 = before the first),
+ * in render order.
+ *
+ * Legacy single-block fields come first, in the order the original renderer
+ * used, so an edition published before `blocos` existed lays out byte for byte
+ * as it did on the day — then anything from `blocos`, in declaration order.
+ */
+export function blocksAfterParagraph(section: NewsletterSection, index: number): SectionBlock[] {
+  const out: SectionBlock[] = [];
+  const at = (b: { afterParagraph: number } | undefined) => b && b.afterParagraph === index;
+
+  if (at(section.media)) out.push({ kind: 'media', ...section.media! });
+  if (at(section.visual)) out.push({ kind: 'visual', ...section.visual! });
+  if (at(section.estatistica)) out.push({ kind: 'estatistica', ...section.estatistica! });
+  if (at(section.concept)) out.push({ kind: 'concept', ...section.concept! });
+  if (at(section.pullQuote)) out.push({ kind: 'pullQuote', ...section.pullQuote! });
+
+  for (const bloco of section.blocos ?? []) {
+    if (bloco.afterParagraph === index) out.push(bloco);
+  }
   return out;
 }

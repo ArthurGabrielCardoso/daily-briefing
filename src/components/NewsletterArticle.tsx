@@ -1,45 +1,78 @@
 import { Fragment } from 'react';
-import type { NewsletterBriefing, NewsletterSection } from '@/types/briefing';
-import { extrasAfter } from '@/types/briefing';
+import type { NewsletterBriefing, NewsletterSection, SectionBlock, Leitura } from '@/types/briefing';
+import { blocksAfterParagraph } from '@/types/briefing';
 import { newsletterOffsets } from '@shared/readBlocks.js';
 import { ReadBlock } from './ReadBlock';
 import { SourceLine } from './SourceLine';
 import { ConceptBox, MediaBlockView } from './blocks';
 
-function Extras({ section, index }: { section: NewsletterSection; index: number }) {
-  const { pullQuote, estatistica, concept, media, visual } = extrasAfter(section, index);
-  if (!pullQuote && !estatistica && !concept && !media && !visual) return null;
-  return (
-    <>
-      {media ? (
+function Block({ block }: { block: SectionBlock }) {
+  switch (block.kind) {
+    case 'subtitulo':
+      return <h3 className="nl-subhead">{block.texto}</h3>;
+
+    case 'lista':
+      return (
+        <ul className="nl-list">
+          {block.itens.map((item, i) => (
+            <li key={i}>
+              {item.strong ? <b>{item.strong}</b> : null}
+              {item.strong ? ' ' : null}
+              {item.texto}
+            </li>
+          ))}
+        </ul>
+      );
+
+    case 'media':
+      return (
         <div className="nl-media">
-          <MediaBlockView media={media.media} />
+          <MediaBlockView media={block.media} />
         </div>
-      ) : null}
-      {visual ? (
+      );
+
+    case 'visual':
+      return (
         <figure className="nl-custom-visual">
           {/* Trusted content: authored by the same pipeline that has write access to this repo. */}
-          <div dangerouslySetInnerHTML={{ __html: visual.svg }} />
-          {visual.legenda ? <figcaption className="cap">{visual.legenda}</figcaption> : null}
+          <div dangerouslySetInnerHTML={{ __html: block.svg }} />
+          {block.legenda ? <figcaption className="cap">{block.legenda}</figcaption> : null}
         </figure>
-      ) : null}
-      {estatistica ? (
+      );
+
+    case 'estatistica':
+      return (
         <div className="nl-stat">
-          <div className="nl-stat-num">{estatistica.numero}</div>
-          <div className="nl-stat-label">{estatistica.label}</div>
+          <div className="nl-stat-num">{block.numero}</div>
+          <div className="nl-stat-label">{block.label}</div>
         </div>
-      ) : null}
-      {concept ? (
+      );
+
+    case 'concept':
+      return (
         <div className="nl-concept">
-          <ConceptBox termo={concept.termo} texto={concept.texto} />
+          <ConceptBox termo={block.termo} texto={block.texto} />
         </div>
-      ) : null}
-      {pullQuote ? (
+      );
+
+    case 'pullQuote':
+      return (
         <div className="nl-pullquote">
-          <div className="nl-pullquote-text">&ldquo;{pullQuote.texto}&rdquo;</div>
-          {pullQuote.creditos ? <div className="nl-pullquote-credit">{pullQuote.creditos}</div> : null}
+          <div className="nl-pullquote-text">&ldquo;{block.texto}&rdquo;</div>
+          {block.creditos ? <div className="nl-pullquote-credit">{block.creditos}</div> : null}
         </div>
-      ) : null}
+      );
+  }
+}
+
+function Blocks({ section, index }: { section: NewsletterSection; index: number }) {
+  const blocks = blocksAfterParagraph(section, index);
+  if (!blocks.length) return null;
+  return (
+    <>
+      {blocks.map((block, i) => (
+        <Block key={i} block={block} />
+      ))}
     </>
   );
 }
@@ -50,14 +83,39 @@ function Section({ section, startIndex }: { section: NewsletterSection; startInd
       <div className="nl-wrap">
         {section.kicker ? <div className="nl-section-kicker">{section.kicker}</div> : null}
         <h2 className="nl-section-title">{section.titulo}</h2>
-        <Extras section={section} index={-1} />
+        <Blocks section={section} index={-1} />
         {section.paragrafos.map((texto, i) => (
           <Fragment key={i}>
             <ReadBlock index={startIndex + i}>{texto}</ReadBlock>
-            <Extras section={section} index={i} />
+            <Blocks section={section} index={i} />
           </Fragment>
         ))}
         <SourceLine fonte={section.fonte} />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The other people's writing behind today's edition. Sits between the last
+ * section and the sign-off — read it after the argument, not instead of it.
+ */
+function Leituras({ leituras }: { leituras: Leitura[] }) {
+  return (
+    <section className="nl-leituras" id="leituras">
+      <div className="nl-wrap">
+        <div className="nl-section-kicker">O que eu li por aí</div>
+        <ul className="nl-leituras-list">
+          {leituras.map((leitura) => (
+            <li key={leitura.url}>
+              <a href={leitura.url} target="_blank" rel="noopener">
+                {leitura.titulo} ↗
+              </a>
+              <span className="nl-leitura-autor">{leitura.autor}</span>
+              <p className="nl-leitura-porque">{leitura.porque}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -98,6 +156,8 @@ export function NewsletterArticle({ briefing }: { briefing: NewsletterBriefing }
       {briefing.secoes.map((section, i) => (
         <Section key={section.id} section={section} startIndex={sectionStarts[i]} />
       ))}
+
+      {briefing.leituras?.length ? <Leituras leituras={briefing.leituras} /> : null}
 
       <div className="nl-close" id="fechamento">
         <div className="nl-wrap">
