@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateAudio, generateVoiceSamples, readManifest, readSamples } from './server/tts.js';
+import { cachedImage } from './server/media.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -167,6 +168,33 @@ app.post('/api/voices/samples', requireKey, async (req, res) => {
     res.json({ ok: true, voices: manifest.voices.length });
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+// ---- Image proxy ----
+/**
+ * Re-serves a remote editorial photo from our own origin.
+ *
+ * Publishers routinely refuse a browser that arrives with someone else's
+ * Referer, or serve without CORS headers — which is why editions kept falling
+ * back to the SVG placeholder even when the photo existed. Fetching it here and
+ * caching the bytes on the data volume removes both problems at once, and also
+ * means an old edition keeps its pictures after the publisher moves the file.
+ *
+ * A failure answers 404 on purpose: the browser's `onError` fallback then swaps
+ * in the site's own illustration, which is exactly the intended degradation.
+ */
+app.get('/api/img', async (req, res) => {
+  const url = typeof req.query.u === 'string' ? req.query.u : '';
+  if (!url) return res.status(400).json({ error: 'u (url) required' });
+  try {
+    const { file, contentType } = await cachedImage(DATA_DIR, url);
+    res.set('Content-Type', contentType);
+    res.set('Cache-Control', 'public, max-age=604800, immutable');
+    res.sendFile(file);
+  } catch (err) {
+    console.warn(`[img] ${url} — ${err.message}`);
+    res.status(404).json({ error: err.message });
   }
 });
 

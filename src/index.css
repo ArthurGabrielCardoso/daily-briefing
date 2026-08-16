@@ -64,10 +64,12 @@
 }
 
 @layer components {
+  /* Same gutter rule as .nl-wrap below, so the masthead lines up with the article. */
   .wrap {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding-left: calc(clamp(26px, 7vw, 32px) + env(safe-area-inset-left, 0px));
+    padding-right: calc(clamp(26px, 7vw, 32px) + env(safe-area-inset-right, 0px));
   }
 
   .sr-only {
@@ -528,7 +530,8 @@
     padding: clamp(9px, 1.1vw, 15px) 0;
     border-top: none;
   }
-  .materia .wrap { max-width: 1128px; padding: 0 clamp(14px, 2.6vw, 24px); }
+  /* Card editions kept a 14px gutter on phones — same edge-crowding complaint, same floor. */
+  .materia .wrap { max-width: 1128px; padding: 0 clamp(22px, 2.6vw, 24px); }
   .materia-card {
     position: relative;
     background: var(--card-bg);
@@ -967,14 +970,31 @@
  * highlight) is identical to the card format — only the layout differs.
  * ======================================================================= */
 @layer components {
+  /**
+   * The reading column.
+   *
+   * The gutter was a flat 24px, which put the text almost against the bezel on
+   * a phone — Arthur's report on 15/08/2026. It now has a 26px floor and scales
+   * with the viewport (7vw ≈ 27px on a 390px phone, 30px on a 430px one), plus
+   * the safe-area inset so a notched screen in landscape keeps its distance.
+   * Past ~700px the column is centred and the gutter stops being what separates
+   * text from anything, so the clamp caps out at 32px.
+   */
   .nl-wrap {
     max-width: 700px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding-left: calc(clamp(26px, 7vw, 32px) + env(safe-area-inset-left, 0px));
+    padding-right: calc(clamp(26px, 7vw, 32px) + env(safe-area-inset-right, 0px));
   }
 
+  /**
+   * Block padding only. The hero div carries `.nl-hero` *and* `.nl-wrap`, so a
+   * `padding` shorthand here silently zeroed the gutter `.nl-wrap` had just set
+   * — which is why the headline, alone on the page, sat flush against the screen
+   * edge on a phone. Longhand keeps the two rules from fighting.
+   */
   .nl-hero {
-    padding: clamp(36px, 6vw, 64px) 0 12px;
+    padding-block: clamp(36px, 6vw, 64px) 12px;
   }
   .nl-kicker {
     font-size: 12px;
@@ -1097,11 +1117,82 @@
   }
   .nl-stat-label { font-size: 13.5px; color: var(--ink-soft); line-height: 1.4; }
 
+  /* Subheading inside a long section — breaks a wall of prose into scannable beats. */
+  .nl-subhead {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    color: var(--navy);
+    margin: 10px 0 14px;
+  }
+
+  .nl-list {
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+  .nl-list li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    font-size: 17px;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+  .nl-list li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .nl-list li b { color: var(--navy); font-weight: 600; }
+
   .nl-media { margin: 4px 0 28px; }
   .nl-media .editorial-img { height: clamp(220px, 32vw, 360px); }
   .nl-media .svg-hero { height: clamp(180px, 26vw, 280px); }
 
   .nl-source { margin-top: 4px; }
+
+  /* "O que eu li por aí" — the other newsletters behind the edition. */
+  .nl-leituras {
+    padding: clamp(28px, 4vw, 40px) 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .nl-leituras-list { margin: 0; padding: 0; list-style: none; }
+  .nl-leituras-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nl-leituras-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .nl-leituras-list a {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.35;
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+  }
+  .nl-leitura-autor {
+    display: block;
+    margin-top: 5px;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+  }
+  .nl-leitura-porque {
+    margin: 8px 0 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
 
   .nl-close {
     padding: clamp(30px, 4.4vw, 48px) 0 clamp(48px, 7vw, 80px);
@@ -1117,7 +1208,16 @@
   @media (max-width: 640px) {
     .nl-title { font-size: 27px; }
     .nl-section-title { font-size: 21px; }
+    .nl-subhead { font-size: 18px; }
     .nl-pullquote-text, .nl-epigraph-text { font-size: 17px; }
+    /* Indented blocks lose a few px of their rule-to-text gap so the prose
+       above and the quote below start at visibly the same place. */
+    .nl-pullquote { padding-left: 16px; }
+    .nl-epigraph { padding-left: 16px; }
+    .nl-stat { padding: 13px 15px; gap: 10px; }
+    .nl-stat-num { font-size: 26px; }
+    .nl-custom-visual { padding: 14px; }
+    .nl-media .editorial-img { height: clamp(200px, 52vw, 260px); }
   }
 }
 

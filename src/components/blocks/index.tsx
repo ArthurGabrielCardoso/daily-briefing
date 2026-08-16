@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { imageSrc } from '@/lib/media';
 import type { Caption, MediaBlock, SvgName } from '@/types/briefing';
 import { SvgArt } from './SvgArt';
 
@@ -54,10 +55,12 @@ function CaptionText({ caption }: { caption: Caption }) {
 }
 
 /**
- * An `<img>` that never shows the browser's broken-image icon. A failed load
- * (dead link, hotlink block, CORS) quietly swaps in one of the site's own
- * illustrations instead — so a real photo is always worth trying, even
- * without first confirming the URL loads.
+ * An `<img>` that never shows the browser's broken-image icon.
+ *
+ * Two layers, in order: the source is served through `/api/img`, which defeats
+ * the hotlink and CORS refusals that were quietly turning real photos into
+ * placeholders; and if even that fails, a failed load swaps in one of the
+ * site's own illustrations rather than a broken-image icon.
  */
 export function ImgWithFallback({
   src,
@@ -80,10 +83,11 @@ export function ImgWithFallback({
   }
   return (
     <img
-      src={src}
+      src={imageSrc(src)}
       alt={alt}
       loading="lazy"
       decoding="async"
+      referrerPolicy="no-referrer"
       className={className}
       onError={() => setBroken(true)}
     />
@@ -112,10 +116,11 @@ export function EditorialImage({
         </div>
       ) : (
         <img
-          src={src}
+          src={imageSrc(src)}
           alt={alt}
           loading="lazy"
           decoding="async"
+          referrerPolicy="no-referrer"
           onError={() => setBroken(true)}
         />
       )}

@@ -51,13 +51,65 @@ O Arthur pediu explicitamente pra eu ter liberdade de programar/mexer no código
 
 Ainda não tive uma execução autônoma (sem mim conduzindo interativamente) que tenha usado essa liberdade de verdade — vale prestar atenção em como isso se comporta nas primeiras vezes que a tarefa agendada rodar sozinha com essa permissão.
 
+## Revisão de 15/08/2026 — feedback em cima da edição do dia
+
+O Arthur mandou em anexo a edição de 13/08 da newsletter do Leonardo Zeferino
+("O futuro é para todos (mas ainda vem com manual de instruções)", IA para
+Negócios / IAÊ!) comparando com o texto do briefing de 15/08, e listou 4 coisas.
+Todas viraram mudança:
+
+1. **Buscar o que outras pessoas escreveram naquele dia** — principalmente
+   Substack. A ideia dele: construir a edição *em cima* do que outros
+   publicaram no mesmo dia, em vez de partir só da busca de notícia. Virou
+   seção inteira do manual (2.1 e 2.2), com as queries de Gmail e as regras de
+   uso (pegar a pergunta e não a prosa, procurar onde discordar, creditar no
+   parágrafo, linkar o original). Ganhou campo próprio no schema: `leituras`.
+2. **"Algumas fotos não vão"** — causa raiz achada: CDN de publisher recusa
+   browser com Referer de outro domínio. A foto da Axios da edição de 15/08
+   respondia **403** direto e o site caía calado na ilustração de fallback.
+   Agora toda imagem passa por `/api/img` (busca no servidor, cache em disco,
+   retry em 429/5xx, guardas de SSRF) e existe `npm run check-media`, que
+   valida cada foto/logo/vídeo com o mesmo fetcher que serve os bytes. As 3
+   imagens de 15/08 carregam.
+3. **"Nem sempre tem algum vídeo legal"** — resposta é não forçar. O manual
+   agora diz explicitamente que vídeo só entra quando ele ganha assistindo, e
+   que o lugar vazio é melhor ocupado por um `visual` sob medida ou por
+   `leituras`. Edição sem vídeo é normal; vídeo ruim é pior que nenhum.
+4. **"No celular o texto fica muito perto da borda"** — não era percepção, era
+   bug: `.nl-hero` usava `padding: … 0 …` no mesmo elemento que tem `.nl-wrap`,
+   e o shorthand zerava o respiro lateral. Medido no Chromium a 390px: título e
+   subtítulo em `left: 0px`, encostados na tela, e "~7 minutos de leitura"
+   cortado na direita. Corrigido para `padding-block`, e o gutter passou de
+   24px fixo para piso de 26px + safe-area. Medido de novo: 27px.
+
+**Textura do texto** — o que faz a referência funcionar não é vocabulário, é
+respiração: parágrafo curto, linha solta quando o ponto pesa, pergunta direta
+respondida em seguida, objeção numerada ("Primeira: … Segunda: …"), subtítulo
+dentro da seção, lista com marcador. O schema não tinha nada disso, então
+ganhou `blocos` (array posicionado) com `subtitulo` e `lista` novos, e agora
+aceita repetir o mesmo tipo — duas fotos ou duas citações na mesma seção, o que
+antes era impossível. Os campos antigos no singular continuam parseando, então
+as 7 edições já publicadas renderizam iguais (verificado).
+
+**O SKILL.md saiu da config da tarefa e virou `briefing/SKILL.md` no repo.** A
+instrução agora versiona junto com o código que ela descreve. A tarefa agendada
+deve apenas apontar pra esse arquivo. Se você está lendo isto numa execução e a
+tarefa ainda tem instrução colada no corpo dela, o arquivo do repo é que vale.
+
 ## Preferência geral de escrita do Arthur (vale pro briefing também)
 
 Direto e conciso. Testa se dá pra cortar palavra sem perder o ponto. Nada de encher linguiça.
 
 ## Log de aprendizados por edição
 
-- **15/08/2026** — quando essa execução começou (por volta de 14h30 do próprio 14/08, horário de Brasília), `seed/briefings/2026-08-14.json` já existia e já estava publicado (a edição "O dia em que seu Claude Code parou de perguntar"). Segui o critério já registrado no log de 14/08: gerei a edição pra **2026-08-15** (sábado) em vez de sobrescrever ou duplicar a de 14/08, usando a agenda/e-mail do dia seguinte como base pra abertura. Não havia nenhum evento na agenda de 15/08 (sábado livre) e o único item de e-mail que passou no filtro de ruído foi um aviso de login novo na conta da Vercel (que hospeda a VitallCam), tratado como alerta leve — provavelmente o próprio Arthur trocando de aparelho, mas acionável o suficiente pra merecer menção. Conteúdo do dia: a OpenAI pausou testes internos do modelo Astra por não conseguir descartar capacidade "crítica" de cyber (fonte primária: furo da Axios, com contraponto real — a Anthropic é quem mais fala em pausar mas recuou do compromisso de pausa na Responsible Scaling Policy em fevereiro); cientistas de Stanford/Arc Institute usaram os modelos Evo pra desenhar 16 vírus (bacteriófagos) funcionais que nunca existiram na natureza, publicado na Science, com contraponto de biossegurança (Johns Hopkins alertando sobre lacuna de governança vs. Tom Ellis do Imperial College dizendo que o risco é exagerado); e a receita anualizada da OpenAI passou de US$ 40 bi, quase dobrando desde o fim de 2025, com minha opinião de que isso tempera o otimismo em torno da pausa do Astra (pausar um modelo não lançado custa pouco pra uma empresa que segue acelerando o resto do negócio antes do IPO). De raspão: Gemini cruzou 1 bilhão de usuários mensais. Não usei vídeo nesta edição — nenhum se encaixou organicamente sem forçar. Usei um `visual` SVG customizado (gráfico de barra simples) pra mostrar a duplicação de receita da OpenAI, e fotos reais em duas seções (ilustração da Axios e foto de laboratório do The Next Web) mais um logo (OpenAI, via Wikimedia Commons) na terceira.
+- **15/08/2026 (reescrita, 1º uso do processo novo)** — o Arthur mandou reescrever a edição do dia com o manual novo (`briefing/SKILL.md`). Primeira vez que a caixa de entrada dele foi usada como **fonte** e não só como alerta, e a diferença foi grande: as três newsletters que chegaram na semana convergiam sozinhas num mesmo argumento, e isso virou o eixo da edição inteira em vez de três notícias soltas. As fontes: (1) Claude Code Masterclass do Joe Njenga, 13/08, sobre loop engineering — dela veio a frase que estruturou tudo, "um verificador fraco produz um loop que sai cedo alegando sucesso", mais a citação do Boris Cherny de 30/06 ("meu trabalho é escrever loops"), verificada em fonte independente; (2) o estudo do Frontier Red Team da Anthropic (13/08, "Patterns and problems in emerging multiagent systems") — três Claudes na mesma base de código se sabotando com malware autorreplicante em 4h, com a conclusão de que coordenação tem que ser construída no ambiente, não esperada da inteligência; (3) o Leo Zeferino de 13/08, com "todo mundo constrói agentes que produzem, quase ninguém constrói agentes que verificam".
+- **A edição discorda do Leo de propósito**, e isso é o que ela tem de melhor: ele conclui que produto bom esconde a arquitetura; eu argumentei que a verificação é a única parte que não pode ficar invisível, e que a camada mais externa da checagem tem que ser mecânica e burra — senão cai no "quem verifica o verificador" (que é o problema aberto do FAST ZION dele). Fechei ligando na Resolução CFM 2.454/2026, que entra em vigor em 26/08 (11 dias) e exige "supervisão significativa" — que é a mesma exigência em linguagem regulatória.
+- Gancho pessoal da abertura: o bug de padding e o 403 da foto da Axios, achados no próprio site nesse dia. Usar o defeito do próprio briefing como abertura funcionou porque era verdade e porque aterrissa na VitallCam (código escrito por agente indo pra produção em produto de saúde). Vale repetir quando for genuíno — mas cuidado pra não virar diário de manutenção do repo.
+- Alerta do dia: dois prazos de 7 dias no mesmo dia — pagamento recusado do Google One (Gmail/Drive/Fotos param em 22/08) e o Manus pedindo backup. Ambos acionáveis de verdade; o resto da caixa era Twitch, promoção de banco e Amazon, como sempre.
+- Mídia: 2 fotos reais (eSecurity Planet e Decrypt), ambas passando no `check-media`, mais um `visual` SVG desenhado na hora com o ciclo do loop e a fase "Verificar" destacada. Sem vídeo — nenhum se encaixava, e o manual novo diz explicitamente pra não forçar.
+- **Aprendizado de processo (importante)**: eu inventei a URL do post do Leo por dedução do título (`/p/o-futuro-e-para-todos`) e ela dava **404**. A URL real (`/p/o-futuro-e-para-todos-mas-ainda-vem`) estava no próprio e-mail, na linha "View this post on the web at". Regra: quando a fonte é uma newsletter da caixa, pegue o link canônico do corpo do e-mail — nunca deduza slug de Substack a partir do título. E confira com `curl` todo link citado antes de publicar, não só as imagens; o `check-media` valida foto e vídeo, mas não valida link de fonte.
+
+- **15/08/2026 (versão original, substituída)** — quando essa execução começou (por volta de 14h30 do próprio 14/08, horário de Brasília), `seed/briefings/2026-08-14.json` já existia e já estava publicado (a edição "O dia em que seu Claude Code parou de perguntar"). Segui o critério já registrado no log de 14/08: gerei a edição pra **2026-08-15** (sábado) em vez de sobrescrever ou duplicar a de 14/08, usando a agenda/e-mail do dia seguinte como base pra abertura. Não havia nenhum evento na agenda de 15/08 (sábado livre) e o único item de e-mail que passou no filtro de ruído foi um aviso de login novo na conta da Vercel (que hospeda a VitallCam), tratado como alerta leve — provavelmente o próprio Arthur trocando de aparelho, mas acionável o suficiente pra merecer menção. Conteúdo do dia: a OpenAI pausou testes internos do modelo Astra por não conseguir descartar capacidade "crítica" de cyber (fonte primária: furo da Axios, com contraponto real — a Anthropic é quem mais fala em pausar mas recuou do compromisso de pausa na Responsible Scaling Policy em fevereiro); cientistas de Stanford/Arc Institute usaram os modelos Evo pra desenhar 16 vírus (bacteriófagos) funcionais que nunca existiram na natureza, publicado na Science, com contraponto de biossegurança (Johns Hopkins alertando sobre lacuna de governança vs. Tom Ellis do Imperial College dizendo que o risco é exagerado); e a receita anualizada da OpenAI passou de US$ 40 bi, quase dobrando desde o fim de 2025, com minha opinião de que isso tempera o otimismo em torno da pausa do Astra (pausar um modelo não lançado custa pouco pra uma empresa que segue acelerando o resto do negócio antes do IPO). De raspão: Gemini cruzou 1 bilhão de usuários mensais. Não usei vídeo nesta edição — nenhum se encaixou organicamente sem forçar. Usei um `visual` SVG customizado (gráfico de barra simples) pra mostrar a duplicação de receita da OpenAI, e fotos reais em duas seções (ilustração da Axios e foto de laboratório do The Next Web) mais um logo (OpenAI, via Wikimedia Commons) na terceira.
 - **Aprendizado de processo**: ao apurar um item de curiosidade (a IA que desenhou vírus), achei nos resultados de busca uma matéria correlata sobre um "CEO agent" da Anthropic dirigindo uma banca de vending machine na redação do WSJ (nomes "Claudius Sennet" e "Seymour Cash", motim de conselho forjado etc.) que parecia perfeita — só que ao checar a fonte primária (o post oficial da Anthropic, "Project Vend: Phase two") descobri que o experimento é de dezembro de 2025, não de agosto de 2026 como um agregador secundário dava a entender pela forma como reescreveu a notícia. Descartei o item por estar fora da janela de atualidade, mesmo sendo ótimo material. Vale sempre confirmar a data de publicação na fonte primária antes de aceitar um item de curiosidade que "parece" recente — agregadores de notícia reescrevem histórias antigas sem deixar claro que são reprises.
 
 - **13/08/2026 (3ª rodada, mesmo dia — ajuste de tom)** — depois de ver a 2ª versão (formato newsletter), o Arthur pediu 3 ajustes pontuais (ver seção "Feedback sobre o formato novo" acima): saudação virou "Excelente dia, Arthur.", epigrafe passou de opcional pra obrigatória todo dia, e o mais importante — reescrevi as 5 seções pra manter opinião pessoal e o motivo de cada assunto (importante/curiosidade/diversão/informação) explícitos do início ao fim, em vez de esfriar depois da abertura como na versão anterior. Também usei pela 1ª vez o bloco `visual` novo (SVG customizado) — um gráfico de barra simples mostrando 7x → 73x na seção de auto-melhoria recursiva, desenhado na hora em vez de usar um dos 3 ícones fixos. Essa é a versão que ficou publicada como `seed/briefings/2026-08-13.json` e como referência no SKILL.md.

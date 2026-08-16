@@ -109,6 +109,7 @@ function NewsletterView({ briefing }: { briefing: Extract<AnyBriefing, { formato
   const railItems = useMemo<RailItem[]>(() => {
     const items: RailItem[] = [{ id: 'topo', label: 'Abertura' }];
     briefing.secoes.forEach((s) => items.push({ id: s.id, label: s.titulo }));
+    if (briefing.leituras?.length) items.push({ id: 'leituras', label: 'O que eu li por aí' });
     items.push({ id: 'fechamento', label: 'Pra fechar' });
     return items;
   }, [briefing]);
